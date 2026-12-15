@@ -1,0 +1,56 @@
+{
+  "run_id": "20261209T184851091803Z-c5a06a907c80428e83c8190eb3b2c6d1",
+  "method": "direct_rl",
+  "budget_multiplier": 1,
+  "protocol_sha256": "58ec78880ccf88b2a93596c05ba206281e27617e155b4ad0e99b625cd1f60704",
+  "completed_updates": 300,
+  "cumulative_transitions": 2457600,
+  "ppo": {
+    "model": {
+      "hidden_dims": [
+        256,
+        128,
+        64
+      ],
+      "activation": "elu",
+      "obs_normalization": true
+    },
+    "distribution": {
+      "init_std": 0.6,
+      "std_type": "scalar"
+    },
+    "algorithm": {
+      "optimizer": "adam",
+      "learning_rate": 0.0003,
+      "schedule": "fixed",
+      "gamma": 0.9995,
+      "lam": 0.95,
+      "num_learning_epochs": 5,
+      "num_mini_batches": 4,
+      "clip_param": 0.2,
+      "value_loss_coef": 1.0,
+      "use_clipped_value_loss": true,
+      "entropy_coef": 0.005,
+      "desired_kl": 0.01,
+      "max_grad_norm": 1.0,
+      "normalize_advantage_per_mini_batch": false
+    }
+  },
+  "environment": {
+    "controlled_benchmark": true,
+    "training_reward_profile": "vertical_grasp",
+    "seed": 42,
+    "episode_length_s": 4.0,
+    "object_mass_range": [
+      0.7,
+      1.5
+    ],
+    "object_friction_range": [
+      0.06,
+      0.22
+    ]
+  },
+  "observation_dim": 46,
+  "action_dim": 8,
+  "checkpoint": "transitions_02457600.pt"
+}

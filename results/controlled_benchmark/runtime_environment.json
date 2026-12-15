@@ -1,0 +1,16 @@
+{
+  "python": "3.12.14 (main, Sep  1 2026, 14:17:39) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "isaaclab": "24.1.2",
+    "isaaclab-newton": "6.2.1",
+    "isaaclab-rl": "0.17.3",
+    "rsl-rl-lib": "5.4.1",
+    "torch": "2.11.0+cu128",
+    "newton": "1.6.0rc1",
+    "warp-lang": "1.17.0",
+    "numpy": "2.5.1"
+  },
+  "isaaclab_git_revision": "e78aa3e21c2d10c0e74b4b28ff537d84f6544fbb",
+  "isaaclab_change": "setup/isaaclab-uv-lock.patch only",
+  "description": "Installed environment used throughout these training, smoke and evaluation runs; no simulation dependency was changed during collection."
+}

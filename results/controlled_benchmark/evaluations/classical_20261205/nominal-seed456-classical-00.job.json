@@ -1,0 +1,26 @@
+{
+  "id": "nominal-seed456-classical-00",
+  "controller": "classical",
+  "condition": "nominal",
+  "seed": 456,
+  "mass_range_kg": [
+    0.1,
+    0.5
+  ],
+  "friction_range": [
+    0.2,
+    0.8
+  ],
+  "held_out_properties": [],
+  "episodes": 32,
+  "num_envs": 32,
+  "episode_seconds": 12,
+  "checkpoint": null,
+  "checkpoint_sha256": null,
+  "training_transitions": null,
+  "residual_settings": {
+    "residual_arm_scale": 0.02,
+    "residual_finger_effort_n": 2.0,
+    "residual_cost": 0.002
+  }
+}

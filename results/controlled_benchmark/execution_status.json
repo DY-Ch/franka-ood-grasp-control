@@ -1,0 +1,72 @@
+{
+  "date_local": "2026-12-09",
+  "direct_training_updates": 1200,
+  "direct_training_transitions": 9830400,
+  "direct_training_budgets": {
+    "1x": 2457600,
+    "2x": 4915200,
+    "4x": 9830400
+  },
+  "direct_horizon4s_ablation_updates": 300,
+  "direct_horizon4s_ablation_transitions": 2457600,
+  "residual_updates": 300,
+  "residual_transitions": 2457600,
+  "regression_tests_passed": 28,
+  "formal_evaluation_jobs": 198,
+  "formal_evaluation_episodes": 6336,
+  "primary_comparison_episodes": 2304,
+  "milestone_evaluation_episodes": 2880,
+  "direct_extended_evaluation_episodes": 1152,
+  "ablation_evaluation_jobs": 18,
+  "ablation_evaluation_episodes": 576,
+  "total_evaluation_jobs_including_ablations": 216,
+  "total_evaluation_episodes_including_ablations": 6912,
+  "off_nonzero_correction_steps": 0,
+  "final_on_nonzero_correction_steps": 299287,
+  "experiment_A": "complete: Classical, Residual (300 updates), and Direct RL (300 updates) evaluated under shared 35 N / 50% torque protocol; combined summary in summary_all_methods_20261207",
+  "experiment_B": "complete: joint held-out and separate mass/friction shifts evaluated across Classical, Residual ON/OFF, and Direct RL (1x/2x/4x)",
+  "experiment_C": "complete: same checkpoint, paired ON/OFF, Classical reference",
+  "experiment_D": "complete: Direct RL cumulative 1x/2x/4x budgets (2.46M/4.92M/9.83M transitions) trained, archived, and evaluated across all six conditions (0/96 at all budgets)",
+  "canonical_protocol_sha256": "7b2da4c6b37e450fdc84868564323e9f763c98e10c628b1563cfa1759dd4a2d4",
+  "combined_summary": "results/controlled_benchmark/summary_all_methods_20261207",
+  "canonical_direct_rl_archives": {
+    "1x": {
+      "run_id": "20261207T231101739170Z-f2617f8e77be4ee4be8375f892b3839f",
+      "training_archive": "results/controlled_benchmark/direct_rl/training_1x_20261207",
+      "final_checkpoint": "transitions_02457600.pt",
+      "final_checkpoint_sha256": "597f7587b8d178bbe056a9628d1231a21d95d449e9e3fe64d8986157aec2f088",
+      "git_revision": "87057c55193824430617ea24390f3b822a1a49ee"
+    },
+    "2x": {
+      "run_id": "20261207T233653760518Z-7289f6a070614673abdec8cfa508c836",
+      "training_archive": "results/controlled_benchmark/extended_training/training_2x_20261207",
+      "final_checkpoint": "transitions_04915200.pt",
+      "final_checkpoint_sha256": "26dc22cfc7e1b1975679d988633fe54bbf11e20a2dee53f9089e3b49c49c860d",
+      "git_revision": "87057c55193824430617ea24390f3b822a1a49ee"
+    },
+    "4x": {
+      "run_id": "20261208T000006847293Z-5837c304dd32404891d2ba01a2e6a00c",
+      "training_archive": "results/controlled_benchmark/extended_training/training_4x_20261207",
+      "final_checkpoint": "transitions_09830400.pt",
+      "final_checkpoint_sha256": "7c9d0e26fc8d3aa14adfa8aeeb4625e19f695f6101c04582a49097231202c129",
+      "git_revision": "87057c55193824430617ea24390f3b822a1a49ee"
+    },
+    "evaluation_archive": "results/controlled_benchmark/evaluations/direct_20261207"
+  },
+  "single_factor_ablations": {
+    "direct_rl_training_horizon_4s": {
+      "status": "complete: 0/96 across all six conditions on canonical 12s evaluation",
+      "training_episode_horizon_s": 4.0,
+      "evaluation_episode_horizon_s": 12.0,
+      "updates": 300,
+      "transitions": 2457600,
+      "protocol_sha256": "58ec78880ccf88b2a93596c05ba206281e27617e155b4ad0e99b625cd1f60704",
+      "run_id": "20261209T184851091803Z-c5a06a907c80428e83c8190eb3b2c6d1",
+      "training_archive": "results/controlled_benchmark/direct_rl/training_horizon4s_1x_20261209",
+      "evaluation_archive": "results/controlled_benchmark/evaluations/direct_horizon4s_1x_20261209",
+      "final_checkpoint": "transitions_02457600.pt",
+      "final_checkpoint_sha256": "01e0e80614737534eb7701158c403a15d28f8c5ff067e57ce451db8c4cb380de",
+      "git_revision": "f27a1426427c490321c7c13e79b8a9b71a4e5b6f"
+    }
+  }
+}

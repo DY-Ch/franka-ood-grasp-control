@@ -1,0 +1,29 @@
+{
+  "source_run_root": "logs/direct_grasp/distribution-ablation-20261203-173349-793",
+  "checkpoints": [
+    {
+      "policy": "original",
+      "path_from_repository_root": "results/direct_vertical_grasp/final.pt",
+      "sha256": "61f57f2700e2a65a8d49a76c37389723d9d359618c75939c500eea653ad10fe3",
+      "bytes": 1304795,
+      "saved_iteration_index": 1099,
+      "git_tracking_status": "tracked"
+    },
+    {
+      "policy": "nominal_continued",
+      "path_from_repository_root": "logs/direct_grasp/distribution-ablation-20261203-173349-793/nominal/final.pt",
+      "sha256": "09fe1238396e3452a33b208a865b4182cf3118f233bec62a1f1250f647424452",
+      "bytes": 1307729,
+      "saved_iteration_index": 1199,
+      "git_tracking_status": "ignored (local only)"
+    },
+    {
+      "policy": "challenge_continued",
+      "path_from_repository_root": "logs/direct_grasp/distribution-ablation-20261203-173349-793/challenge/final.pt",
+      "sha256": "0a7b0602d9529b35aeb2fdf2d2979a3fda9d7b456d76ce6a951067d40d6bd8b2",
+      "bytes": 1307729,
+      "saved_iteration_index": 1199,
+      "git_tracking_status": "ignored (local only)"
+    }
+  ]
+}

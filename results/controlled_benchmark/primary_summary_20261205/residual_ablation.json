@@ -1,0 +1,86 @@
+[
+  {
+    "condition": "nominal",
+    "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+    "episodes": 96,
+    "both_success": 96,
+    "on_only": 0,
+    "off_only": 0,
+    "neither_success": 0,
+    "seeds": [
+      123,
+      456,
+      789
+    ]
+  },
+  {
+    "condition": "hard",
+    "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+    "episodes": 96,
+    "both_success": 96,
+    "on_only": 0,
+    "off_only": 0,
+    "neither_success": 0,
+    "seeds": [
+      123,
+      456,
+      789
+    ]
+  },
+  {
+    "condition": "extreme",
+    "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+    "episodes": 96,
+    "both_success": 64,
+    "on_only": 0,
+    "off_only": 13,
+    "neither_success": 19,
+    "seeds": [
+      123,
+      456,
+      789
+    ]
+  },
+  {
+    "condition": "held_out",
+    "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+    "episodes": 96,
+    "both_success": 0,
+    "on_only": 0,
+    "off_only": 0,
+    "neither_success": 96,
+    "seeds": [
+      123,
+      456,
+      789
+    ]
+  },
+  {
+    "condition": "mass_shift",
+    "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+    "episodes": 96,
+    "both_success": 0,
+    "on_only": 0,
+    "off_only": 0,
+    "neither_success": 96,
+    "seeds": [
+      123,
+      456,
+      789
+    ]
+  },
+  {
+    "condition": "friction_shift",
+    "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+    "episodes": 96,
+    "both_success": 75,
+    "on_only": 0,
+    "off_only": 21,
+    "neither_success": 0,
+    "seeds": [
+      123,
+      456,
+      789
+    ]
+  }
+]

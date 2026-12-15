@@ -1,0 +1,1588 @@
+{
+  "schema_version": 1,
+  "controller": "residual_off",
+  "checkpoint": {
+    "path": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+    "sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+    "infos": {
+      "run_id": "20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917",
+      "method": "residual_rl",
+      "budget_multiplier": 1,
+      "protocol_sha256": "7b2da4c6b37e450fdc84868564323e9f763c98e10c628b1563cfa1759dd4a2d4",
+      "completed_updates": 300,
+      "cumulative_transitions": 2457600,
+      "ppo": {
+        "model": {
+          "hidden_dims": [
+            256,
+            128,
+            64
+          ],
+          "activation": "elu",
+          "obs_normalization": true
+        },
+        "distribution": {
+          "init_std": 0.6,
+          "std_type": "scalar"
+        },
+        "algorithm": {
+          "optimizer": "adam",
+          "learning_rate": 0.0003,
+          "schedule": "fixed",
+          "gamma": 0.9995,
+          "lam": 0.95,
+          "num_learning_epochs": 5,
+          "num_mini_batches": 4,
+          "clip_param": 0.2,
+          "value_loss_coef": 1.0,
+          "use_clipped_value_loss": true,
+          "entropy_coef": 0.005,
+          "desired_kl": 0.01,
+          "max_grad_norm": 1.0,
+          "normalize_advantage_per_mini_batch": false
+        }
+      },
+      "environment": {
+        "controlled_benchmark": true,
+        "training_reward_profile": "vertical_grasp",
+        "seed": 42,
+        "episode_length_s": 12,
+        "object_mass_range": [
+          0.7,
+          1.5
+        ],
+        "object_friction_range": [
+          0.06,
+          0.22
+        ],
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      },
+      "observation_dim": 58,
+      "action_dim": 8
+    }
+  },
+  "controlled_benchmark": true,
+  "seed": 456,
+  "environments": 32,
+  "episodes": 32,
+  "episode_results": [
+    {
+      "environment": 0,
+      "episode": 0,
+      "mass_kg": 0.8276317715644836,
+      "friction": 0.1545146405696869,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 677,
+      "task_return": 1246.315673828125
+    },
+    {
+      "environment": 1,
+      "episode": 0,
+      "mass_kg": 1.0954806804656982,
+      "friction": 0.17081952095031738,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 686,
+      "task_return": 1259.8704833984375
+    },
+    {
+      "environment": 2,
+      "episode": 0,
+      "mass_kg": 1.2728173732757568,
+      "friction": 0.0821651965379715,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 692,
+      "task_return": 1267.02392578125
+    },
+    {
+      "environment": 3,
+      "episode": 0,
+      "mass_kg": 1.53667151927948,
+      "friction": 0.05470401793718338,
+      "seed": 456,
+      "geometric_success": false,
+      "contact_verified_success": false,
+      "steps": 1440,
+      "task_return": 2268.6728515625
+    },
+    {
+      "environment": 4,
+      "episode": 0,
+      "mass_kg": 1.2797112464904785,
+      "friction": 0.1250416785478592,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 692,
+      "task_return": 1265.984375
+    },
+    {
+      "environment": 5,
+      "episode": 0,
+      "mass_kg": 0.8027001619338989,
+      "friction": 0.17569509148597717,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 676,
+      "task_return": 1244.029052734375
+    },
+    {
+      "environment": 6,
+      "episode": 0,
+      "mass_kg": 0.9407998919487,
+      "friction": 0.052041299641132355,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 681,
+      "task_return": 1254.262451171875
+    },
+    {
+      "environment": 7,
+      "episode": 0,
+      "mass_kg": 1.0380865335464478,
+      "friction": 0.12072211503982544,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 684,
+      "task_return": 1257.4644775390625
+    },
+    {
+      "environment": 8,
+      "episode": 0,
+      "mass_kg": 1.3888168334960938,
+      "friction": 0.17530646920204163,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 696,
+      "task_return": 1270.4822998046875
+    },
+    {
+      "environment": 9,
+      "episode": 0,
+      "mass_kg": 0.9363501071929932,
+      "friction": 0.050105560570955276,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 680,
+      "task_return": 1248.0970458984375
+    },
+    {
+      "environment": 10,
+      "episode": 0,
+      "mass_kg": 1.0738507509231567,
+      "friction": 0.1480713039636612,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 685,
+      "task_return": 1254.848388671875
+    },
+    {
+      "environment": 11,
+      "episode": 0,
+      "mass_kg": 1.34644615650177,
+      "friction": 0.1403619796037674,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 694,
+      "task_return": 1266.1683349609375
+    },
+    {
+      "environment": 12,
+      "episode": 0,
+      "mass_kg": 1.2090262174606323,
+      "friction": 0.10148097574710846,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 689,
+      "task_return": 1259.6016845703125
+    },
+    {
+      "environment": 13,
+      "episode": 0,
+      "mass_kg": 1.5380244255065918,
+      "friction": 0.13108521699905396,
+      "seed": 456,
+      "geometric_success": false,
+      "contact_verified_success": false,
+      "steps": 1440,
+      "task_return": 2269.260498046875
+    },
+    {
+      "environment": 14,
+      "episode": 0,
+      "mass_kg": 1.3408710956573486,
+      "friction": 0.07012976706027985,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 694,
+      "task_return": 1267.282958984375
+    },
+    {
+      "environment": 15,
+      "episode": 0,
+      "mass_kg": 1.5522687435150146,
+      "friction": 0.08639777451753616,
+      "seed": 456,
+      "geometric_success": false,
+      "contact_verified_success": false,
+      "steps": 1440,
+      "task_return": 2242.10986328125
+    },
+    {
+      "environment": 16,
+      "episode": 0,
+      "mass_kg": 1.1042732000350952,
+      "friction": 0.07805199176073074,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 686,
+      "task_return": 1258.0330810546875
+    },
+    {
+      "environment": 17,
+      "episode": 0,
+      "mass_kg": 1.4143717288970947,
+      "friction": 0.1040404811501503,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 697,
+      "task_return": 1269.786376953125
+    },
+    {
+      "environment": 18,
+      "episode": 0,
+      "mass_kg": 1.4404807090759277,
+      "friction": 0.13201361894607544,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 698,
+      "task_return": 1267.6448974609375
+    },
+    {
+      "environment": 19,
+      "episode": 0,
+      "mass_kg": 1.166400671005249,
+      "friction": 0.13087785243988037,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 688,
+      "task_return": 1259.673828125
+    },
+    {
+      "environment": 20,
+      "episode": 0,
+      "mass_kg": 0.8626528978347778,
+      "friction": 0.051350999623537064,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 678,
+      "task_return": 1247.06689453125
+    },
+    {
+      "environment": 21,
+      "episode": 0,
+      "mass_kg": 0.905970573425293,
+      "friction": 0.09223156422376633,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 680,
+      "task_return": 1253.43115234375
+    },
+    {
+      "environment": 22,
+      "episode": 0,
+      "mass_kg": 0.8009488582611084,
+      "friction": 0.12771561741828918,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 676,
+      "task_return": 1244.18896484375
+    },
+    {
+      "environment": 23,
+      "episode": 0,
+      "mass_kg": 0.9629467725753784,
+      "friction": 0.17455776035785675,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 681,
+      "task_return": 1250.209228515625
+    },
+    {
+      "environment": 24,
+      "episode": 0,
+      "mass_kg": 1.4828672409057617,
+      "friction": 0.1475239098072052,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 700,
+      "task_return": 1264.2236328125
+    },
+    {
+      "environment": 25,
+      "episode": 0,
+      "mass_kg": 1.091179370880127,
+      "friction": 0.07975799590349197,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 685,
+      "task_return": 1254.0306396484375
+    },
+    {
+      "environment": 26,
+      "episode": 0,
+      "mass_kg": 0.8365164399147034,
+      "friction": 0.14429569244384766,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 677,
+      "task_return": 1244.7315673828125
+    },
+    {
+      "environment": 27,
+      "episode": 0,
+      "mass_kg": 1.2652541399002075,
+      "friction": 0.09635616838932037,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 691,
+      "task_return": 1261.811279296875
+    },
+    {
+      "environment": 28,
+      "episode": 0,
+      "mass_kg": 1.5596606731414795,
+      "friction": 0.14984652400016785,
+      "seed": 456,
+      "geometric_success": false,
+      "contact_verified_success": false,
+      "steps": 1440,
+      "task_return": 2227.819091796875
+    },
+    {
+      "environment": 29,
+      "episode": 0,
+      "mass_kg": 1.14369535446167,
+      "friction": 0.1585780382156372,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 687,
+      "task_return": 1257.766357421875
+    },
+    {
+      "environment": 30,
+      "episode": 0,
+      "mass_kg": 0.8519259691238403,
+      "friction": 0.057598620653152466,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 678,
+      "task_return": 1249.821044921875
+    },
+    {
+      "environment": 31,
+      "episode": 0,
+      "mass_kg": 1.1423282623291016,
+      "friction": 0.06063050776720047,
+      "seed": 456,
+      "geometric_success": true,
+      "contact_verified_success": true,
+      "steps": 687,
+      "task_return": 1258.151123046875
+    }
+  ],
+  "geometric_successes": 28,
+  "contact_verified_successes": 28,
+  "geometric_success_rate": 0.875,
+  "contact_verified_success_rate": 0.875,
+  "mean_episode_steps": 780.46875,
+  "mean_episode_return": 1381.558235168457,
+  "effort_statistics": {
+    "samples": 24975,
+    "mean": [
+      0.04758294642172875,
+      -20.494932172086028,
+      0.47381401306366894,
+      23.622162730815532,
+      0.5685733351394817,
+      2.6581896550662525,
+      -0.0025225829660408742,
+      -14.957555131885737
+    ],
+    "mean_abs": [
+      0.1645177062207559,
+      20.560558902255526,
+      0.6902682793960796,
+      23.622162730815532,
+      0.568910646165336,
+      2.734677342475952,
+      0.029676681571851,
+      14.957889138466275
+    ],
+    "rms": [
+      0.24268228554408564,
+      21.180316120778702,
+      0.724737562371245,
+      23.826767896367986,
+      0.5723640670169222,
+      2.7855261454998783,
+      0.06586166990872555,
+      22.87268161662611
+    ],
+    "min": [
+      -1.2380489110946655,
+      -31.0789852142334,
+      -1.6154799461364746,
+      1.8475151062011719,
+      -0.5412521362304688,
+      -3.186931848526001,
+      -0.1848144382238388,
+      -35.0
+    ],
+    "max": [
+      0.7010427713394165,
+      9.675289154052734,
+      1.3017785549163818,
+      30.43865203857422,
+      1.496131420135498,
+      4.154501914978027,
+      1.028111457824707,
+      0.078640878200531
+    ]
+  },
+  "contact_statistics": {
+    "samples": 24975,
+    "mean": [
+      7.517353744888688,
+      7.440949625925975
+    ],
+    "mean_abs": [
+      7.517353744888688,
+      7.440949625925975
+    ],
+    "rms": [
+      11.55598624516157,
+      11.417338959700736
+    ],
+    "min": [
+      0.0,
+      0.0
+    ],
+    "max": [
+      42.18010330200195,
+      36.339080810546875
+    ]
+  },
+  "residual_statistics": {
+    "samples": 24975,
+    "mean": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mean_abs": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "rms": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "min": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "max": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "nonzero_residual_environment_steps": 0,
+  "measurement_channels": {
+    "effort": [
+      "panda_joint1",
+      "panda_joint2",
+      "panda_joint3",
+      "panda_joint4",
+      "panda_joint5",
+      "panda_joint6",
+      "panda_joint7",
+      "panda_finger_joint1"
+    ],
+    "contact": [
+      "left_cube_normal_n",
+      "right_cube_normal_n"
+    ]
+  },
+  "measurement_definition": "Post-clip actuator target commands (arm Nm, driven finger N), not measured joint torques; cube normal contact N. Every active control step, including terminal, before reset. Step-weighted statistics.",
+  "physical_effort_limits": [
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ],
+    [
+      87.0,
+      87.0,
+      87.0,
+      87.0,
+      12.0,
+      12.0,
+      12.0,
+      70.0
+    ]
+  ],
+  "command_lower": [
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ],
+    [
+      -43.5,
+      -43.5,
+      -43.5,
+      -43.5,
+      -6.0,
+      -6.0,
+      -6.0,
+      -35.0
+    ]
+  ],
+  "command_upper": [
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ],
+    [
+      43.5,
+      43.5,
+      43.5,
+      43.5,
+      6.0,
+      6.0,
+      6.0,
+      20.0
+    ]
+  ],
+  "mass_range_kg": [
+    0.8,
+    1.6
+  ],
+  "friction_range": [
+    0.05,
+    0.18
+  ],
+  "physics_dt": 0.008333333333333333,
+  "physics_substeps": 8,
+  "episode_seconds": 12,
+  "versions": {
+    "isaaclab": "24.1.2",
+    "isaaclab-newton": "6.2.1",
+    "rsl-rl-lib": "5.4.1",
+    "torch": "2.11.0+cu128"
+  },
+  "git_revision": "39ed2d206eac1ec108be7507cc6d9f2cb8e06ba6",
+  "git_status": "M README.md\n M docs/controlled_benchmark_plan.md\n M results/controlled_benchmark/README.md\n M results/controlled_benchmark/config.json\n M scripts/eval_direct_rl.py\n M scripts/eval_residual_rl.py\n M scripts/franka_impedance/cfg/benchmark_training.py\n M scripts/franka_impedance/envs/grasp_rewards.py\n M scripts/franka_impedance/envs/residual_rl_env.py\n M scripts/franka_impedance/rl/benchmark.py\n M scripts/franka_impedance/rl/ppo.py\n M scripts/train_direct_rl.py\n M scripts/train_residual_rl.py\n?? docs/controlled_benchmark_execution.md\n?? results/controlled_benchmark/evaluations/\n?? results/controlled_benchmark/implementation.json\n?? results/controlled_benchmark/residual_rl/training_20261205/\n?? results/controlled_benchmark/validation/\n?? scripts/eval_controlled_benchmark.py\n?? scripts/export_benchmark_run.py\n?? scripts/franka_impedance/cfg/grasp_reward.py\n?? scripts/franka_impedance/rl/evaluation.py\n?? scripts/franka_impedance/rl/protocol.py\n?? scripts/run_benchmark_evaluation.py\n?? scripts/smoke_controlled_benchmark.py\n?? scripts/summarize_controlled_benchmark.py\n?? tests/test_benchmark_protocol.py\n?? tests/test_benchmark_regressions.py\n?? tests/test_benchmark_resume.py",
+  "job": {
+    "id": "extreme-seed456-residual_off-00",
+    "controller": "residual_off",
+    "condition": "extreme",
+    "seed": 456,
+    "mass_range_kg": [
+      0.8,
+      1.6
+    ],
+    "friction_range": [
+      0.05,
+      0.18
+    ],
+    "held_out_properties": [],
+    "episodes": 32,
+    "num_envs": 32,
+    "episode_seconds": 12,
+    "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+    "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+    "training_transitions": 2457600,
+    "residual_settings": {
+      "residual_arm_scale": 0.02,
+      "residual_finger_effort_n": 2.0,
+      "residual_cost": 0.002
+    }
+  }
+}

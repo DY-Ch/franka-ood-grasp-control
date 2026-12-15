@@ -1,0 +1,28 @@
+{
+  "id": "friction_shift-seed456-residual_on-00",
+  "controller": "residual_on",
+  "condition": "friction_shift",
+  "seed": 456,
+  "mass_range_kg": [
+    0.7,
+    1.5
+  ],
+  "friction_range": [
+    0.025,
+    0.045
+  ],
+  "held_out_properties": [
+    "friction"
+  ],
+  "episodes": 32,
+  "num_envs": 32,
+  "episode_seconds": 12,
+  "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+  "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+  "training_transitions": 2457600,
+  "residual_settings": {
+    "residual_arm_scale": 0.02,
+    "residual_finger_effort_n": 2.0,
+    "residual_cost": 0.002
+  }
+}

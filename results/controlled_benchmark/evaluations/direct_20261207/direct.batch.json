@@ -1,0 +1,218 @@
+[
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed123-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed123-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed123-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed123-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed123-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed123-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed456-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed456-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed456-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed456-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed456-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed456-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed789-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed789-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed789-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed789-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed789-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\nominal-seed789-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed123-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed123-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed123-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed123-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed123-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed123-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed456-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed456-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed456-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed456-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed456-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed456-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed789-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed789-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed789-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed789-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed789-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\hard-seed789-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed123-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed123-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed123-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed123-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed123-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed123-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed456-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed456-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed456-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed456-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed456-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed456-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed789-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed789-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed789-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed789-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed789-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\extreme-seed789-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed123-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed123-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed123-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed123-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed123-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed123-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed456-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed456-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed456-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed456-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed456-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed456-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed789-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed789-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed789-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed789-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed789-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\held_out-seed789-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed123-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed123-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed123-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed123-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed123-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed123-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed456-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed456-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed456-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed456-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed456-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed456-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed789-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed789-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed789-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed789-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed789-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\mass_shift-seed789-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed123-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed123-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed123-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed123-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed123-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed123-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed456-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed456-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed456-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed456-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed456-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed456-direct_rl-02.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed789-direct_rl-00.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed789-direct_rl-00.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed789-direct_rl-01.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed789-direct_rl-01.json"
+  },
+  {
+    "job": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed789-direct_rl-02.job.json",
+    "metrics": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\evaluations\\direct_20261207\\friction_shift-seed789-direct_rl-02.json"
+  }
+]

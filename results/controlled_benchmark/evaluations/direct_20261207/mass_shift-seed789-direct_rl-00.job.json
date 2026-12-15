@@ -1,0 +1,28 @@
+{
+  "id": "mass_shift-seed789-direct_rl-00",
+  "controller": "direct_rl",
+  "condition": "mass_shift",
+  "seed": 789,
+  "mass_range_kg": [
+    1.7,
+    2.1
+  ],
+  "friction_range": [
+    0.06,
+    0.22
+  ],
+  "held_out_properties": [
+    "mass_kg"
+  ],
+  "episodes": 32,
+  "num_envs": 32,
+  "episode_seconds": 12,
+  "checkpoint": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\direct_rl\\runs\\20261207T231101739170Z-f2617f8e77be4ee4be8375f892b3839f\\transitions_02457600.pt",
+  "checkpoint_sha256": "597f7587b8d178bbe056a9628d1231a21d95d449e9e3fe64d8986157aec2f088",
+  "training_transitions": 2457600,
+  "residual_settings": {
+    "residual_arm_scale": 0.02,
+    "residual_finger_effort_n": 2.0,
+    "residual_cost": 0.002
+  }
+}

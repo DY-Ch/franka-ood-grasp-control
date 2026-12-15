@@ -1,0 +1,129 @@
+{
+  "controller": "cartesian_impedance",
+  "seed": 123,
+  "mass_range_kg": [
+    0.1,
+    0.5
+  ],
+  "friction_range": [
+    0.2,
+    0.8
+  ],
+  "physics_substeps": 8,
+  "episode_properties": [
+    {
+      "environment": 0,
+      "episode": 0,
+      "mass_kg": 0.1773025095462799,
+      "friction": 0.4161619544029236
+    },
+    {
+      "environment": 1,
+      "episode": 0,
+      "mass_kg": 0.3013063669204712,
+      "friction": 0.3651154339313507
+    },
+    {
+      "environment": 2,
+      "episode": 0,
+      "mass_kg": 0.2734370827674866,
+      "friction": 0.4431869089603424
+    },
+    {
+      "environment": 3,
+      "episode": 0,
+      "mass_kg": 0.24511466920375824,
+      "friction": 0.6272715330123901
+    },
+    {
+      "environment": 4,
+      "episode": 0,
+      "mass_kg": 0.448879212141037,
+      "friction": 0.21092462539672852
+    },
+    {
+      "environment": 5,
+      "episode": 0,
+      "mass_kg": 0.14510038495063782,
+      "friction": 0.23611149191856384
+    },
+    {
+      "environment": 6,
+      "episode": 0,
+      "mass_kg": 0.2834760546684265,
+      "friction": 0.22591909766197205
+    },
+    {
+      "environment": 7,
+      "episode": 0,
+      "mass_kg": 0.2486010044813156,
+      "friction": 0.6797454953193665
+    },
+    {
+      "environment": 8,
+      "episode": 0,
+      "mass_kg": 0.4715874493122101,
+      "friction": 0.6223205327987671
+    },
+    {
+      "environment": 9,
+      "episode": 0,
+      "mass_kg": 0.4720194339752197,
+      "friction": 0.6167677640914917
+    },
+    {
+      "environment": 10,
+      "episode": 0,
+      "mass_kg": 0.2872556746006012,
+      "friction": 0.6108057498931885
+    },
+    {
+      "environment": 11,
+      "episode": 0,
+      "mass_kg": 0.333387166261673,
+      "friction": 0.5202845335006714
+    },
+    {
+      "environment": 12,
+      "episode": 0,
+      "mass_kg": 0.2946399450302124,
+      "friction": 0.27533239126205444
+    },
+    {
+      "environment": 13,
+      "episode": 0,
+      "mass_kg": 0.1463511884212494,
+      "friction": 0.5192183256149292
+    },
+    {
+      "environment": 14,
+      "episode": 0,
+      "mass_kg": 0.18019580841064453,
+      "friction": 0.4815903902053833
+    },
+    {
+      "environment": 15,
+      "episode": 0,
+      "mass_kg": 0.407062292098999,
+      "friction": 0.575774073600769
+    }
+  ],
+  "environments": 16,
+  "episodes": 16,
+  "geometric_success_rate": 1.0,
+  "contact_verified_success_rate": 1.0,
+  "mean_episode_return": 0.6238725185394287,
+  "mean_episode_steps": 662.75,
+  "action_saturation_fraction_by_channel": [
+    0.0,
+    0.018106374889612198,
+    0.0,
+    0.036212749779224396,
+    0.0,
+    0.048283666372299194,
+    0.0,
+    0.9456808567047119
+  ],
+  "arm_action_saturation_fraction": 0.014657541178166866,
+  "gripper_action_saturation_fraction": 0.9456808567047119
+}

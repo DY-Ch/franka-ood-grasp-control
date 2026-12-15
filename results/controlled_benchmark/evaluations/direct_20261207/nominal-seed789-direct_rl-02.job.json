@@ -1,0 +1,26 @@
+{
+  "id": "nominal-seed789-direct_rl-02",
+  "controller": "direct_rl",
+  "condition": "nominal",
+  "seed": 789,
+  "mass_range_kg": [
+    0.1,
+    0.5
+  ],
+  "friction_range": [
+    0.2,
+    0.8
+  ],
+  "held_out_properties": [],
+  "episodes": 32,
+  "num_envs": 32,
+  "episode_seconds": 12,
+  "checkpoint": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\extended_training\\runs\\20261208T000006847293Z-5837c304dd32404891d2ba01a2e6a00c\\transitions_09830400.pt",
+  "checkpoint_sha256": "7c9d0e26fc8d3aa14adfa8aeeb4625e19f695f6101c04582a49097231202c129",
+  "training_transitions": 9830400,
+  "residual_settings": {
+    "residual_arm_scale": 0.02,
+    "residual_finger_effort_n": 2.0,
+    "residual_cost": 0.002
+  }
+}

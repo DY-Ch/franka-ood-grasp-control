@@ -1,0 +1,29 @@
+{
+  "id": "held_out-seed789-direct_rl-00",
+  "controller": "direct_rl",
+  "condition": "held_out",
+  "seed": 789,
+  "mass_range_kg": [
+    1.7,
+    2.1
+  ],
+  "friction_range": [
+    0.025,
+    0.045
+  ],
+  "held_out_properties": [
+    "mass_kg",
+    "friction"
+  ],
+  "episodes": 32,
+  "num_envs": 32,
+  "episode_seconds": 12,
+  "checkpoint": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\direct_rl\\runs\\20261209T184851091803Z-c5a06a907c80428e83c8190eb3b2c6d1\\transitions_02457600.pt",
+  "checkpoint_sha256": "01e0e80614737534eb7701158c403a15d28f8c5ff067e57ce451db8c4cb380de",
+  "training_transitions": 2457600,
+  "residual_settings": {
+    "residual_arm_scale": 0.02,
+    "residual_finger_effort_n": 2.0,
+    "residual_cost": 0.002
+  }
+}

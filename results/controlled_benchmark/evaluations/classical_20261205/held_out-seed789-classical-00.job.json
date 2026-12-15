@@ -1,0 +1,29 @@
+{
+  "id": "held_out-seed789-classical-00",
+  "controller": "classical",
+  "condition": "held_out",
+  "seed": 789,
+  "mass_range_kg": [
+    1.7,
+    2.1
+  ],
+  "friction_range": [
+    0.025,
+    0.045
+  ],
+  "held_out_properties": [
+    "mass_kg",
+    "friction"
+  ],
+  "episodes": 32,
+  "num_envs": 32,
+  "episode_seconds": 12,
+  "checkpoint": null,
+  "checkpoint_sha256": null,
+  "training_transitions": null,
+  "residual_settings": {
+    "residual_arm_scale": 0.02,
+    "residual_finger_effort_n": 2.0,
+    "residual_cost": 0.002
+  }
+}

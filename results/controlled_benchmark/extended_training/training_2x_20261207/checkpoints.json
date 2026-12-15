@@ -1,0 +1,50 @@
+[
+  {
+    "path": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\extended_training\\runs\\20261207T233653760518Z-7289f6a070614673abdec8cfa508c836\\transitions_02867200.pt",
+    "file_bytes": 1310559,
+    "sha256": "bad8f30096831e73c6274b1353063c5b88192eaeb52093a2b6612bca929079c9",
+    "completed_updates": 350,
+    "cumulative_transitions": 2867200,
+    "protocol_sha256": "7b2da4c6b37e450fdc84868564323e9f763c98e10c628b1563cfa1759dd4a2d4"
+  },
+  {
+    "path": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\extended_training\\runs\\20261207T233653760518Z-7289f6a070614673abdec8cfa508c836\\transitions_03276800.pt",
+    "file_bytes": 1310559,
+    "sha256": "de1691f71428f84d8a75f8337106057c53bf880b81be244683ceacf82529db97",
+    "completed_updates": 400,
+    "cumulative_transitions": 3276800,
+    "protocol_sha256": "7b2da4c6b37e450fdc84868564323e9f763c98e10c628b1563cfa1759dd4a2d4"
+  },
+  {
+    "path": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\extended_training\\runs\\20261207T233653760518Z-7289f6a070614673abdec8cfa508c836\\transitions_03686400.pt",
+    "file_bytes": 1310559,
+    "sha256": "9551326181f45b8e371295aa2c3ab1f0630c1efefb0865278bd5ab81ac3ec6f1",
+    "completed_updates": 450,
+    "cumulative_transitions": 3686400,
+    "protocol_sha256": "7b2da4c6b37e450fdc84868564323e9f763c98e10c628b1563cfa1759dd4a2d4"
+  },
+  {
+    "path": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\extended_training\\runs\\20261207T233653760518Z-7289f6a070614673abdec8cfa508c836\\transitions_04096000.pt",
+    "file_bytes": 1310559,
+    "sha256": "91bbeda2c3c4e89b82f1d27acfaef525fb36faca97e1adea187ae310001f50aa",
+    "completed_updates": 500,
+    "cumulative_transitions": 4096000,
+    "protocol_sha256": "7b2da4c6b37e450fdc84868564323e9f763c98e10c628b1563cfa1759dd4a2d4"
+  },
+  {
+    "path": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\extended_training\\runs\\20261207T233653760518Z-7289f6a070614673abdec8cfa508c836\\transitions_04505600.pt",
+    "file_bytes": 1310559,
+    "sha256": "191be700a87b11735ec9bf58fcdf55cefaa7cabfa65fc700d76b6341f8a2b484",
+    "completed_updates": 550,
+    "cumulative_transitions": 4505600,
+    "protocol_sha256": "7b2da4c6b37e450fdc84868564323e9f763c98e10c628b1563cfa1759dd4a2d4"
+  },
+  {
+    "path": "D:\\DY\\UCSD\\27FA\\ECE 276C\\Project\\franka_impedance\\results\\controlled_benchmark\\extended_training\\runs\\20261207T233653760518Z-7289f6a070614673abdec8cfa508c836\\transitions_04915200.pt",
+    "file_bytes": 1310559,
+    "sha256": "26dc22cfc7e1b1975679d988633fe54bbf11e20a2dee53f9089e3b49c49c860d",
+    "completed_updates": 600,
+    "cumulative_transitions": 4915200,
+    "protocol_sha256": "7b2da4c6b37e450fdc84868564323e9f763c98e10c628b1563cfa1759dd4a2d4"
+  }
+]

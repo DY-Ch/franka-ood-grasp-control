@@ -1,0 +1,1289 @@
+{
+  "manifest": {
+    "benchmark": "ECE 276C Controlled Benchmark",
+    "status": "runtime_validated_residual_training_in_progress_direct_training_excluded",
+    "controllers": [
+      "classical",
+      "direct_rl",
+      "residual_rl"
+    ],
+    "shared_control": {
+      "activation_flag": "--controlled-benchmark",
+      "enabled_by_default": false,
+      "robot": "Franka Panda",
+      "physical_actuator_limits": "same Panda asset limits for all controllers",
+      "arm_torque_envelope_fraction_of_joint_effort_limit": 0.5,
+      "arm_envelope_stage": "total command after gravity compensation and damping",
+      "additional_environment_joint_damping": 0.0,
+      "gripper": {
+        "command_target": "driven finger joint",
+        "max_closing_effort_n": 35,
+        "max_opening_effort_n": 20,
+        "same_finger_joint_limit_protection": true,
+        "joint_limit_protection_margin_m": 0.002,
+        "joint_limit_protection_lookahead_control_steps": 2,
+        "active_braking": false,
+        "command_order": [
+          "sum baseline and correction when applicable",
+          "bound command",
+          "apply finger joint-limit guard",
+          "clip to shared and physical limits"
+        ]
+      },
+      "gravity_compensation": true,
+      "physics": {
+        "backend": "Newton",
+        "control_rate_hz": 120,
+        "substeps_per_control_step": 8
+      },
+      "episode": {
+        "timeout_s": 12,
+        "timeout_control_steps": 1440,
+        "terminate_on": [
+          "geometric_success",
+          "timeout"
+        ],
+        "geometric_success": {
+          "minimum_lowest_cube_corner_clearance_m": 0.1,
+          "continuous_hold_s": 0.5
+        },
+        "primary_success_metric": "contact_verified_success",
+        "contact_verified_success": {
+          "requires_geometric_success": true,
+          "normal_cube_contact_force_per_finger_exclusive_min_n": 0.5,
+          "requires_both_fingers_throughout_geometric_hold": true
+        }
+      }
+    },
+    "training": {
+      "methods": [
+        "direct_rl",
+        "residual_rl"
+      ],
+      "initialization": "fresh training for both methods",
+      "object_shape": "cube",
+      "object_properties": {
+        "mass_kg": {
+          "distribution": "uniform",
+          "range": [
+            0.7,
+            1.5
+          ]
+        },
+        "friction": {
+          "distribution": "uniform",
+          "range": [
+            0.06,
+            0.22
+          ]
+        }
+      },
+      "pilot_seed": 42,
+      "num_envs": 64,
+      "ppo_updates": 300,
+      "rollout_steps_per_env": 128,
+      "environment_transitions": 2457600,
+      "episode_horizon_s": 12,
+      "ppo": {
+        "model": {
+          "hidden_dims": [
+            256,
+            128,
+            64
+          ],
+          "activation": "elu",
+          "obs_normalization": true
+        },
+        "distribution": {
+          "init_std": 0.6,
+          "std_type": "scalar"
+        },
+        "algorithm": {
+          "optimizer": "adam",
+          "learning_rate": 0.0003,
+          "schedule": "fixed",
+          "gamma": 0.9995,
+          "lam": 0.95,
+          "num_learning_epochs": 5,
+          "num_mini_batches": 4,
+          "clip_param": 0.2,
+          "value_loss_coef": 1.0,
+          "use_clipped_value_loss": true,
+          "entropy_coef": 0.005,
+          "desired_kl": 0.01,
+          "max_grad_norm": 1.0,
+          "normalize_advantage_per_mini_batch": false
+        }
+      },
+      "task_reward": "vertical_grasp",
+      "residual_rl": {
+        "zero_mean_initialization": true,
+        "arm_scale": 0.02,
+        "finger_effort_n": 2.0,
+        "active_residual_cost": 0.002
+      },
+      "match_ppo_and_task_reward_where_scientifically_appropriate": true,
+      "preserve_method_specific": [
+        "classical impedance prior",
+        "learned residual corrections",
+        "policy observation and action representations"
+      ],
+      "checkpoints": {
+        "save_and_evaluate_at_common_transition_milestones": true,
+        "interval_updates": 50,
+        "matched_budget_milestone": 2457600,
+        "transition_counts_are_cumulative_across_resumes": true
+      }
+    },
+    "evaluation": {
+      "object_shape": "cube",
+      "hide_mass_and_friction_from_policies": true,
+      "reuse_identical_episode_property_samples_and_seeds": true,
+      "pair_by": [
+        "condition",
+        "seed",
+        "environment",
+        "episode"
+      ],
+      "conditions": {
+        "nominal": {
+          "mass_range_kg": [
+            0.1,
+            0.5
+          ],
+          "friction_range": [
+            0.2,
+            0.8
+          ]
+        },
+        "hard": {
+          "mass_range_kg": [
+            0.5,
+            1.3
+          ],
+          "friction_range": [
+            0.08,
+            0.25
+          ]
+        },
+        "extreme": {
+          "mass_range_kg": [
+            0.8,
+            1.6
+          ],
+          "friction_range": [
+            0.05,
+            0.18
+          ]
+        },
+        "held_out": {
+          "mass_range_kg": [
+            1.7,
+            2.1
+          ],
+          "friction_range": [
+            0.025,
+            0.045
+          ],
+          "held_out_properties": [
+            "mass_kg",
+            "friction"
+          ],
+          "require_disjoint_support_from_training_on_each_claimed_held_out_property": true
+        },
+        "mass_shift": {
+          "mass_range_kg": [
+            1.7,
+            2.1
+          ],
+          "friction_range": [
+            0.06,
+            0.22
+          ],
+          "held_out_properties": [
+            "mass_kg"
+          ]
+        },
+        "friction_shift": {
+          "mass_range_kg": [
+            0.7,
+            1.5
+          ],
+          "friction_range": [
+            0.025,
+            0.045
+          ],
+          "held_out_properties": [
+            "friction"
+          ]
+        }
+      },
+      "metrics": [
+        "contact_verified_success_rate",
+        "geometric_success_rate",
+        "post_clip_applied_arm_torque_by_joint_nm",
+        "post_clip_applied_driven_finger_effort_n",
+        "normal_cube_contact_force_by_finger_n"
+      ],
+      "experiments": {
+        "A_matched_controller_comparison": {
+          "controllers": [
+            "classical",
+            "direct_rl",
+            "residual_rl"
+          ],
+          "conditions": [
+            "nominal",
+            "hard",
+            "extreme",
+            "held_out"
+          ]
+        },
+        "B_unknown_object_property_robustness": {
+          "conditions": [
+            "held_out"
+          ],
+          "other_shapes": "optional future work"
+        },
+        "C_residual_on_off": {
+          "same_residual_checkpoint_for_both_modes": true,
+          "on": "learned residual corrections enabled",
+          "off": "force all learned residual corrections to zero",
+          "same_impedance_baseline_effort_caps_and_episodes": true,
+          "standalone_reference": "classical"
+        },
+        "D_extended_direct_rl_training": {
+          "compare_both_rl_methods_at_transitions": 2457600,
+          "resume_from": "fresh benchmark Direct RL run",
+          "evaluate_all_saved_checkpoints_on_common_protocol": true,
+          "direct_rl_cumulative_budgets": [
+            {
+              "multiplier": 2,
+              "ppo_updates": 600,
+              "environment_transitions": 4915200
+            },
+            {
+              "multiplier": 4,
+              "ppo_updates": 1200,
+              "environment_transitions": 9830400
+            }
+          ]
+        }
+      },
+      "seeds": [
+        123,
+        456,
+        789
+      ],
+      "episodes_per_seed": 32,
+      "num_envs": 32,
+      "sampling_and_aggregation": {
+        "frequency": "every active 120 Hz control step, including terminal, before reset",
+        "effort": "post-clip actuator target command; not measured joint torque",
+        "statistics": [
+          "count",
+          "mean",
+          "mean_abs",
+          "rms",
+          "min",
+          "max"
+        ],
+        "weighting": "control-step weighted; exclude environments after quota",
+        "contacts": "normal cube force magnitude for each finger",
+        "episode_index_origin": 0
+      }
+    },
+    "unresolved": {
+      "classical_prior_calibration": "validated with fixed existing gains/trajectory: nominal contact success 96/96, seeds 123/456/789; no tuning from evaluation",
+      "runtime_panda_actuator_limits_verification": "validated in Newton: arm [87,87,87,87,12,12,12] Nm, driven finger 70 N; all three shared total-command envelopes passed 1500-step smoke",
+      "held_out_mass_and_friction_distributions": "resolved: held_out plus separate mass_shift/friction_shift",
+      "evaluation_seeds_episode_counts_and_parallel_environment_count": "resolved: seeds 123/456/789, 32 episodes per seed, 32 envs",
+      "effort_and_contact_force_sampling_and_aggregation": "resolved: evaluation.sampling_and_aggregation"
+    },
+    "limitations": [
+      "authored inertia tensor retained by the existing mass randomizer; identical for every controller"
+    ]
+  },
+  "jobs": [
+    {
+      "id": "nominal-seed123-residual_on-00",
+      "controller": "residual_on",
+      "condition": "nominal",
+      "seed": 123,
+      "mass_range_kg": [
+        0.1,
+        0.5
+      ],
+      "friction_range": [
+        0.2,
+        0.8
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "nominal-seed123-residual_off-00",
+      "controller": "residual_off",
+      "condition": "nominal",
+      "seed": 123,
+      "mass_range_kg": [
+        0.1,
+        0.5
+      ],
+      "friction_range": [
+        0.2,
+        0.8
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "nominal-seed456-residual_on-00",
+      "controller": "residual_on",
+      "condition": "nominal",
+      "seed": 456,
+      "mass_range_kg": [
+        0.1,
+        0.5
+      ],
+      "friction_range": [
+        0.2,
+        0.8
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "nominal-seed456-residual_off-00",
+      "controller": "residual_off",
+      "condition": "nominal",
+      "seed": 456,
+      "mass_range_kg": [
+        0.1,
+        0.5
+      ],
+      "friction_range": [
+        0.2,
+        0.8
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "nominal-seed789-residual_on-00",
+      "controller": "residual_on",
+      "condition": "nominal",
+      "seed": 789,
+      "mass_range_kg": [
+        0.1,
+        0.5
+      ],
+      "friction_range": [
+        0.2,
+        0.8
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "nominal-seed789-residual_off-00",
+      "controller": "residual_off",
+      "condition": "nominal",
+      "seed": 789,
+      "mass_range_kg": [
+        0.1,
+        0.5
+      ],
+      "friction_range": [
+        0.2,
+        0.8
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "hard-seed123-residual_on-00",
+      "controller": "residual_on",
+      "condition": "hard",
+      "seed": 123,
+      "mass_range_kg": [
+        0.5,
+        1.3
+      ],
+      "friction_range": [
+        0.08,
+        0.25
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "hard-seed123-residual_off-00",
+      "controller": "residual_off",
+      "condition": "hard",
+      "seed": 123,
+      "mass_range_kg": [
+        0.5,
+        1.3
+      ],
+      "friction_range": [
+        0.08,
+        0.25
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "hard-seed456-residual_on-00",
+      "controller": "residual_on",
+      "condition": "hard",
+      "seed": 456,
+      "mass_range_kg": [
+        0.5,
+        1.3
+      ],
+      "friction_range": [
+        0.08,
+        0.25
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "hard-seed456-residual_off-00",
+      "controller": "residual_off",
+      "condition": "hard",
+      "seed": 456,
+      "mass_range_kg": [
+        0.5,
+        1.3
+      ],
+      "friction_range": [
+        0.08,
+        0.25
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "hard-seed789-residual_on-00",
+      "controller": "residual_on",
+      "condition": "hard",
+      "seed": 789,
+      "mass_range_kg": [
+        0.5,
+        1.3
+      ],
+      "friction_range": [
+        0.08,
+        0.25
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "hard-seed789-residual_off-00",
+      "controller": "residual_off",
+      "condition": "hard",
+      "seed": 789,
+      "mass_range_kg": [
+        0.5,
+        1.3
+      ],
+      "friction_range": [
+        0.08,
+        0.25
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "extreme-seed123-residual_on-00",
+      "controller": "residual_on",
+      "condition": "extreme",
+      "seed": 123,
+      "mass_range_kg": [
+        0.8,
+        1.6
+      ],
+      "friction_range": [
+        0.05,
+        0.18
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "extreme-seed123-residual_off-00",
+      "controller": "residual_off",
+      "condition": "extreme",
+      "seed": 123,
+      "mass_range_kg": [
+        0.8,
+        1.6
+      ],
+      "friction_range": [
+        0.05,
+        0.18
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "extreme-seed456-residual_on-00",
+      "controller": "residual_on",
+      "condition": "extreme",
+      "seed": 456,
+      "mass_range_kg": [
+        0.8,
+        1.6
+      ],
+      "friction_range": [
+        0.05,
+        0.18
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "extreme-seed456-residual_off-00",
+      "controller": "residual_off",
+      "condition": "extreme",
+      "seed": 456,
+      "mass_range_kg": [
+        0.8,
+        1.6
+      ],
+      "friction_range": [
+        0.05,
+        0.18
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "extreme-seed789-residual_on-00",
+      "controller": "residual_on",
+      "condition": "extreme",
+      "seed": 789,
+      "mass_range_kg": [
+        0.8,
+        1.6
+      ],
+      "friction_range": [
+        0.05,
+        0.18
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "extreme-seed789-residual_off-00",
+      "controller": "residual_off",
+      "condition": "extreme",
+      "seed": 789,
+      "mass_range_kg": [
+        0.8,
+        1.6
+      ],
+      "friction_range": [
+        0.05,
+        0.18
+      ],
+      "held_out_properties": [],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "held_out-seed123-residual_on-00",
+      "controller": "residual_on",
+      "condition": "held_out",
+      "seed": 123,
+      "mass_range_kg": [
+        1.7,
+        2.1
+      ],
+      "friction_range": [
+        0.025,
+        0.045
+      ],
+      "held_out_properties": [
+        "mass_kg",
+        "friction"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "held_out-seed123-residual_off-00",
+      "controller": "residual_off",
+      "condition": "held_out",
+      "seed": 123,
+      "mass_range_kg": [
+        1.7,
+        2.1
+      ],
+      "friction_range": [
+        0.025,
+        0.045
+      ],
+      "held_out_properties": [
+        "mass_kg",
+        "friction"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "held_out-seed456-residual_on-00",
+      "controller": "residual_on",
+      "condition": "held_out",
+      "seed": 456,
+      "mass_range_kg": [
+        1.7,
+        2.1
+      ],
+      "friction_range": [
+        0.025,
+        0.045
+      ],
+      "held_out_properties": [
+        "mass_kg",
+        "friction"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "held_out-seed456-residual_off-00",
+      "controller": "residual_off",
+      "condition": "held_out",
+      "seed": 456,
+      "mass_range_kg": [
+        1.7,
+        2.1
+      ],
+      "friction_range": [
+        0.025,
+        0.045
+      ],
+      "held_out_properties": [
+        "mass_kg",
+        "friction"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "held_out-seed789-residual_on-00",
+      "controller": "residual_on",
+      "condition": "held_out",
+      "seed": 789,
+      "mass_range_kg": [
+        1.7,
+        2.1
+      ],
+      "friction_range": [
+        0.025,
+        0.045
+      ],
+      "held_out_properties": [
+        "mass_kg",
+        "friction"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "held_out-seed789-residual_off-00",
+      "controller": "residual_off",
+      "condition": "held_out",
+      "seed": 789,
+      "mass_range_kg": [
+        1.7,
+        2.1
+      ],
+      "friction_range": [
+        0.025,
+        0.045
+      ],
+      "held_out_properties": [
+        "mass_kg",
+        "friction"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "mass_shift-seed123-residual_on-00",
+      "controller": "residual_on",
+      "condition": "mass_shift",
+      "seed": 123,
+      "mass_range_kg": [
+        1.7,
+        2.1
+      ],
+      "friction_range": [
+        0.06,
+        0.22
+      ],
+      "held_out_properties": [
+        "mass_kg"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "mass_shift-seed123-residual_off-00",
+      "controller": "residual_off",
+      "condition": "mass_shift",
+      "seed": 123,
+      "mass_range_kg": [
+        1.7,
+        2.1
+      ],
+      "friction_range": [
+        0.06,
+        0.22
+      ],
+      "held_out_properties": [
+        "mass_kg"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "mass_shift-seed456-residual_on-00",
+      "controller": "residual_on",
+      "condition": "mass_shift",
+      "seed": 456,
+      "mass_range_kg": [
+        1.7,
+        2.1
+      ],
+      "friction_range": [
+        0.06,
+        0.22
+      ],
+      "held_out_properties": [
+        "mass_kg"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "mass_shift-seed456-residual_off-00",
+      "controller": "residual_off",
+      "condition": "mass_shift",
+      "seed": 456,
+      "mass_range_kg": [
+        1.7,
+        2.1
+      ],
+      "friction_range": [
+        0.06,
+        0.22
+      ],
+      "held_out_properties": [
+        "mass_kg"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "mass_shift-seed789-residual_on-00",
+      "controller": "residual_on",
+      "condition": "mass_shift",
+      "seed": 789,
+      "mass_range_kg": [
+        1.7,
+        2.1
+      ],
+      "friction_range": [
+        0.06,
+        0.22
+      ],
+      "held_out_properties": [
+        "mass_kg"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "mass_shift-seed789-residual_off-00",
+      "controller": "residual_off",
+      "condition": "mass_shift",
+      "seed": 789,
+      "mass_range_kg": [
+        1.7,
+        2.1
+      ],
+      "friction_range": [
+        0.06,
+        0.22
+      ],
+      "held_out_properties": [
+        "mass_kg"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "friction_shift-seed123-residual_on-00",
+      "controller": "residual_on",
+      "condition": "friction_shift",
+      "seed": 123,
+      "mass_range_kg": [
+        0.7,
+        1.5
+      ],
+      "friction_range": [
+        0.025,
+        0.045
+      ],
+      "held_out_properties": [
+        "friction"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "friction_shift-seed123-residual_off-00",
+      "controller": "residual_off",
+      "condition": "friction_shift",
+      "seed": 123,
+      "mass_range_kg": [
+        0.7,
+        1.5
+      ],
+      "friction_range": [
+        0.025,
+        0.045
+      ],
+      "held_out_properties": [
+        "friction"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "friction_shift-seed456-residual_on-00",
+      "controller": "residual_on",
+      "condition": "friction_shift",
+      "seed": 456,
+      "mass_range_kg": [
+        0.7,
+        1.5
+      ],
+      "friction_range": [
+        0.025,
+        0.045
+      ],
+      "held_out_properties": [
+        "friction"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "friction_shift-seed456-residual_off-00",
+      "controller": "residual_off",
+      "condition": "friction_shift",
+      "seed": 456,
+      "mass_range_kg": [
+        0.7,
+        1.5
+      ],
+      "friction_range": [
+        0.025,
+        0.045
+      ],
+      "held_out_properties": [
+        "friction"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "friction_shift-seed789-residual_on-00",
+      "controller": "residual_on",
+      "condition": "friction_shift",
+      "seed": 789,
+      "mass_range_kg": [
+        0.7,
+        1.5
+      ],
+      "friction_range": [
+        0.025,
+        0.045
+      ],
+      "held_out_properties": [
+        "friction"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    },
+    {
+      "id": "friction_shift-seed789-residual_off-00",
+      "controller": "residual_off",
+      "condition": "friction_shift",
+      "seed": 789,
+      "mass_range_kg": [
+        0.7,
+        1.5
+      ],
+      "friction_range": [
+        0.025,
+        0.045
+      ],
+      "held_out_properties": [
+        "friction"
+      ],
+      "episodes": 32,
+      "num_envs": 32,
+      "episode_seconds": 12,
+      "checkpoint": "C:\\Users\\user\\Documents\\ECE 276C\\franka_impedance\\results\\controlled_benchmark\\residual_rl\\runs\\20261206T030747697688Z-a90688d8694e4eb08b53882cdf8a1917\\transitions_02457600.pt",
+      "checkpoint_sha256": "8492f03346113d8bf316735cd13917fc0873eb4b2b51d27142bee4aec4fd9e3d",
+      "training_transitions": 2457600,
+      "residual_settings": {
+        "residual_arm_scale": 0.02,
+        "residual_finger_effort_n": 2.0,
+        "residual_cost": 0.002
+      }
+    }
+  ],
+  "preliminary": false,
+  "direct_training_executed": false
+}

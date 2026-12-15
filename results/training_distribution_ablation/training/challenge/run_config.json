@@ -1,0 +1,80 @@
+{
+  "seed": 42,
+  "num_envs": 256,
+  "device": "cuda:0",
+  "iterations": 100,
+  "additional_iterations": 100,
+  "completed_updates_at_start": 1100,
+  "save_interval": 25,
+  "resume_checkpoint": "C:\\Users\\Juang\\OneDrive\\Desktop\\ECE 276C\\project\\franka_impedance\\results\\direct_vertical_grasp\\final.pt",
+  "resume_checkpoint_sha256": "61f57f2700e2a65a8d49a76c37389723d9d359618c75939c500eea653ad10fe3",
+  "mass_range_kg": [
+    0.7,
+    1.5
+  ],
+  "friction_range": [
+    0.06,
+    0.22
+  ],
+  "physics_dt": 0.008333333333333333,
+  "physics_substeps": 8,
+  "decimation": 1,
+  "episode_length_s": 4.0,
+  "contact_reward": true,
+  "arm_effort_scale": 0.5,
+  "joint_damping": 0.5,
+  "gravity_compensation": true,
+  "gripper_active_braking": false,
+  "gripper_close_effort_n": 35.0,
+  "num_steps_per_env": 128,
+  "gamma": 0.9995,
+  "hidden_dims": [
+    256,
+    128,
+    64
+  ],
+  "ppo_algorithm": {
+    "num_learning_epochs": 5,
+    "num_mini_batches": 4,
+    "learning_rate": 0.0003,
+    "schedule": "fixed",
+    "gamma": 0.9995,
+    "lam": 0.95,
+    "entropy_coef": 0.005,
+    "desired_kl": 0.01,
+    "max_grad_norm": 1.0,
+    "optimizer": "adam",
+    "value_loss_coef": 1.0,
+    "use_clipped_value_loss": true,
+    "clip_param": 0.2,
+    "normalize_advantage_per_mini_batch": false,
+    "rnd_cfg": null,
+    "symmetry_cfg": null
+  },
+  "actor": {
+    "hidden_dims": [
+      256,
+      128,
+      64
+    ],
+    "activation": "elu",
+    "obs_normalization": true,
+    "distribution_cfg": {
+      "init_std": 0.6,
+      "std_type": "scalar"
+    }
+  },
+  "critic": {
+    "hidden_dims": [
+      256,
+      128,
+      64
+    ],
+    "activation": "elu",
+    "obs_normalization": true,
+    "distribution_cfg": null
+  },
+  "optimizer_learning_rates": [
+    0.0003
+  ]
+}
