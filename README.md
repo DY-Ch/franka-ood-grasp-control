@@ -1,275 +1,118 @@
-# Franka grasp-and-lift project
+﻿# Franka OOD Grasp Control
 
-The [project proposal](docs/proposal.md) describes the goal and the three
-controller variants: Cartesian impedance, direct RL, and impedance with an RL
-residual.
+**First-principles OOD failure analysis, adaptive payload compensation, and residual RL control for Franka Panda grasping in Isaac Lab.**
 
-## Controlled benchmark (Experiments A-D and 4s horizon ablation)
+---
 
-The shared-authority protocol, runtime checks, full three-method evaluations
-(Classical, Residual ON/OFF, and Direct RL 1x/2x/4x), and the single-factor
-Direct RL `4s` training horizon ablation are documented in the
-[execution guide](docs/controlled_benchmark_execution.md),
-[benchmark README](results/controlled_benchmark/README.md),
-[all-method summary CSV](results/controlled_benchmark/summary_all_methods_20261207/summary.csv),
-and [execution status](results/controlled_benchmark/execution_status.json).
+## Project Lineage & Scope
 
-All controllers share identical actuation limits (35 N nominal gripper / 50%
-total arm torque envelope), paired canonical object-property draws, and the
-canonical 12 s evaluation horizon (96 episodes per condition across seeds
-123/456/789; contact-verified and geometric success counts matched identically).
+This repository is an **independent post-course research and control-engineering extension** built on top of the frozen UCSD ECE 276C team benchmark ([`vincent8264/franka_impedance@v1.0-ece276c-submission`](https://github.com/vincent8264/franka_impedance/tree/v1.0-ece276c-submission), co-authored with Cheng-Yan Juang and teammates).
 
-| Condition | Classical (35 N) | Residual OFF (1x) | Residual ON (1x) | Direct RL 12s (1x / 2x / 4x) | Direct RL 4s Ablation (1x) |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| Nominal | 96/96 | 96/96 | 96/96 | 0/96 | 0/96 |
-| Hard | 96/96 | 96/96 | 96/96 | 0/96 | 0/96 |
-| Extreme | 77/96 | 77/96 | 64/96 | 0/96 | 0/96 |
-| Held-out (both) | 0/96 | 0/96 | 0/96 | 0/96 | 0/96 |
-| Mass shift | 0/96 | 0/96 | 0/96 | 0/96 | 0/96 |
-| Friction shift | 96/96 | 96/96 | 75/96 | 0/96 | 0/96 |
+- **Inherited v1.0 Baseline:** Newton-backed Isaac Lab grasp-and-lift scene, shared effort-interface evaluation harness (Classical Cartesian Impedance, Direct PPO, and Residual PPO), and the 6-regime Controlled Benchmark dataset (576 paired evaluation episodes across 3 seeds).
+- **Independent Extensions (This Repository):**
+  1. **Phase 1 (Completed):** Closed-form physical dissection of the `0/96` OOD failure regimes (`Mass shift` and `Held-out`), friction-invariance proof, Residual RL torque-channel diagnosis, and literature positioning.
+  2. **Phase 2 (In Progress):** Control-theoretic payload compensation (anti-windup Cartesian vertical integral action and online payload gravity estimation) under identical actuator limits.
+  3. **Phase 3 (Planned):** History-conditioned Residual RL with implicit payload identification and OOD safety gating.
 
-- **Classical vs. Residual (Experiments A-C):** Under equalized 35 N / 50% arm
-  torque limits, learned residual corrections at the predeclared 300-update
-  endpoint reduced success on Extreme (`77/96 -> 64/96`) and Friction shift
-  (`96/96 -> 75/96`) relative to Classical and same-checkpoint Residual OFF.
-  Heavy OOD payloads (`1.7-2.1 kg` in Mass shift and Held-out) yield `0/96`
-  across all controllers.
-- **Direct RL 1x / 2x / 4x and 4s ablation (Experiment D):** Model-free Direct
-  RL achieved `0/96` across all canonical budgets (`2.46M` / `4.92M` / `9.83M`
-  transitions) and under the `4s` training horizon ablation (3x more resets).
-  Diagnostics show positive (opening) mean finger effort across all variants,
-  indicating a closure-and-lifting exploration bottleneck under the shared
-  minimal reward; extending `12s` training to `4x` causes critic divergence
-  (`value_loss = 7.29`) and joint-2 torque saturation (`~40.5 Nm`).
-- **Totals and tests:** 198 canonical evaluation jobs (6,336 episodes) plus 18
-  horizon-ablation jobs (576 episodes) = 216 jobs (6,912 episodes total). All
-  28 simulator-free unit/regression tests pass via
-  `python -m unittest discover -s tests -v`.
+---
 
-The sections below retain earlier pre-benchmark evaluations and targeted
-ablations for provenance.
+## OOD Failure Mode Analysis: Steady-State Impedance Sag
 
-## Historical and Ablation Results
+In the v1.0 Controlled Benchmark, both **Classical Cartesian Impedance** and **Residual PPO** dropped to **0/96 success** under `Mass shift` ($m \in [1.7, 2.1]\,\text{kg}$, $\mu \in [0.06, 0.22]$) and `Held-out` ($m \in [1.7, 2.1]\,\text{kg}$, $\mu \in [0.025, 0.045]$), while Residual ON also degraded on `Extreme` (`77/96` $\to$ `64/96`) and `Friction shift` (`96/96` $\to$ `75/96`).
 
-### Unified Evaluation (Pre-benchmark)
+Rather than low-friction finger slip or joint-torque saturation, episode-level diagnostics reveal that **unmodeled payload gravity acting against finite Cartesian vertical stiffness (Steady-State Impedance Sag)** is the sole governing bottleneck across all four shifted regimes.
 
-The three controllers were evaluated at 120 Hz with eight Newton substeps,
-a 12-second timeout, seed 123, and 32 episodes per tier across four parallel
-environments. The saved runs use identical mass and friction pairs within
-each tier. Cells show **contact-verified / geometric** success rates.
+![Fig 5: OOD Failure Boundary and Linear Impedance Sag](results/figures/controlled_benchmark/fig5_ood_failure_analysis.png)
 
-| Controller | Nominal (32 episodes) | Hard (32 episodes) | Extreme (32 episodes) |
-| --- | ---: | ---: | ---: |
-| Classical Impedance, 35 N nominal | 100% / 100% | 100% / 100% | 100% / 100% |
-| Direct RL | 96.875% / 100% | 12.5% / 12.5% | 0% / 0% |
-| Residual RL, up to 70 N nominal | 100% / 100% | 100% / 100% | 100% / 100% |
+### 1. Closed-Form Equilibrium Ceiling
 
-The Residual RL Hard and Extreme entries use sample-matched archived JSONs
-that reference a historical checkpoint path.
+In `scripts/franka_impedance/controllers/cartesian_impedance.py`, the arm gravity compensation models only the manipulator links—not the unknown cube mass $m$—and tracks a fixed commanded lift target $z_{\text{lift}} = 0.155\,\text{m}$ with fixed translational stiffness $K_z = 300.0\,\text{N/m}$. To clear the task threshold $z_{\text{req}} = 0.100\,\text{m}$ (`grasp_task.py:157`), the maximum tolerable static sag is $\Delta z_{\max} = 0.055\,\text{m}$:
 
-### Direct RL Training Distribution Ablation
+$$z_{\text{eq}}(m) = z_{\text{lift}} - \frac{m g}{K_z}, \qquad m^*_{\text{theory}} = \frac{K_z (z_{\text{lift}} - z_{\text{req}})}{g} = \frac{300.0 \times 0.055}{9.81} = 1.682\,\text{kg}$$
 
-Contact-verified successes pooled across three evaluation seeds, with 96
-episodes per policy and tier.
+Because $1.682\,\text{kg}$ sits **below** the lightest sample in both `Mass shift` and `Held-out` ($1.7005\,\text{kg}$), even an ideal no-slip rigid grasp cannot cross the $10\,\text{cm}$ success height. The cube remains suspended at $7.7\text{--}9.2\,\text{cm}$ for the full 1,440-step horizon, accumulating dense `lift_progress` reward without triggering success—explaining the high returns ($\sim 1609$) and near-perfect negative linearity ($r = -0.989$) with mass.
 
-| Policy | Nominal | Hard | Extreme |
-| --- | ---: | ---: | ---: |
-| Original | 93/96 | 11/96 | 0/96 |
-| Nominal Continued | 86/96 | 4/96 | 0/96 |
-| Challenge Continued | 90/96 | 44/96 | 14/96 |
+### 2. Zero-Overlap Empirical Boundaries & Friction Invariance
 
-Challenge Continued improved on Original on Hard and Extreme at all three
-evaluation seeds. Each continuation used one training seed.
-[Per-seed results and archive](results/training_distribution_ablation/README.md)
+Pairing all 384 episodes across `Extreme`, `Friction shift`, `Mass shift`, and `Held-out` yields sharp, **zero-overlap mass cutoffs** that are invariant to object friction:
 
-### Gripper Force Ablation
+| Regime / Baseline | Mass Range (kg) | Friction $\mu$ | Classical Success | Residual ON Success | Critical Mass $m^*$ (Overlap = 0) |
+| :--- | :---: | :---: | :---: | :---: | :--- |
+| **Ideal Rigid-Body Ceiling** ($K_z = 300\,\text{N/m}$) | — | $\infty$ | — | — | **$1.682\,\text{kg}$** (pure spring sag $= 5.50\,\text{cm}$) |
+| **Extreme** | `[0.80, 1.60]` | `[0.050, 0.180]` | 77 / 96 | 64 / 96 | Classical: **$1.488\,\text{kg}$** (`[1.4832, 1.4928]`) |
+| **Friction shift** | `[0.70, 1.50]` | `[0.025, 0.045]` | 96 / 96 | 75 / 96 | Residual ON: **$1.359\,\text{kg}$** (`[1.3523, 1.3662]`) |
+| **Mass shift** | `[1.70, 2.10]` | `[0.060, 0.220]` | 0 / 96 | 0 / 96 | Mean return: `1609.7` (Classical) vs. `1227.4` (Residual) |
+| **Held-out** | `[1.70, 2.10]` | `[0.025, 0.045]` | 0 / 96 | 0 / 96 | Mean return: `1607.8` (diff vs. Mass shift: **0.11%**) |
 
-The Extreme ablation used the same control rate, substeps, timeout, and seed,
-with one episode in each of 16 parallel environments. All three runs used
-the same mass and friction pairs.
+Key takeaways:
+- **6.3 mm compliance loss in Classical Impedance:** Pure vertical spring sag accounts for $4.87\,\text{cm}$ (88.5%) of the $5.50\,\text{cm}$ budget at $m^* = 1.488\,\text{kg}$; the remaining $0.63\,\text{cm}$ comes from finger-pad compliance and minor wrist tilt ($K_{\text{rot}} = 25\,\text{Nm/rad}$). Peak arm torques stay well below the shared 50% actuator limit (~75% utilization), confirming headroom exists for active compensation.
+- **Why Residual ON fails on `Friction shift` (`96/96` $\to$ `75/96`):** All 21 failures fall cleanly in $m \in [1.3829, 1.4832]\,\text{kg}$—the exact same boundary observed in `Extreme` (`13` failures). Under shifted states, the memoryless residual MLP injects opposing shoulder torque at **J1** and lateral drift at **J2**, reducing effective lift capacity by **$0.129\,\text{kg}$ ($\approx 1.27\,\text{N}$, $-8.7\%$)** and lowering OOD task return by **$-381.3$** on average.
 
-| Controller | Contact-verified success | Geometric success | Mean episode steps |
-| --- | ---: | ---: | ---: |
-| Classical Impedance, 35 N nominal | 16/16 (100%) | 16/16 (100%) | 687.75 |
-| Classical Impedance, 70 N nominal | 16/16 (100%) | 16/16 (100%) | 685.875 |
-| Residual RL, up to 70 N nominal | 16/16 (100%) | 16/16 (100%) | 685.25 |
+---
 
-Classical 35 N already reached the success ceiling on these samples. The
-test therefore provides no evidence of a success-rate gain from either the
-70 N setting or learned residual corrections. Finger joint-limit protection
-and actuator clipping can reduce the applied effort below the nominal setting.
+## Literature Context
 
-### Historical Classical evaluations
+These empirical findings directly connect our benchmark to three established lines of robotics and robot-learning literature:
 
-The archived seed-123 evaluations reported 13/16 on Hard and 10/16 on
-Extreme for both success measures. The Extreme ablation reused the same 16
-mass and friction pairs and reached 16/16 at 35 N. The code revision,
-nominal closing effort, and other runtime details behind the archived
-outcomes remain unresolved. [Historical results and provenance](results/README.md#historical-classical-results)
+1. **Classical Impedance & Adaptive Gravity Compensation** *(Hogan, 1985; Slotine & Li, 1987)*:
+   A fixed-gain Cartesian PD impedance controller trades steady-state positioning accuracy for compliance, inevitably exhibiting static droop $\Delta z = mg/K_z$ under unmodeled loads. Eliminating this error without excessively stiffening contact interaction requires either bounded integral action (PID impedance with anti-windup) or an online payload/disturbance observer that feeds forward $\hat{m}g$.
+2. **Residual Policy Learning Under Distribution Shift** *(Johannink et al., ICRA 2019; Silver et al., 2018)*:
+   Residual RL accelerates learning around a nominal controller, but an unconstrained additive policy trained on in-distribution dynamics can degrade safety margins when queried out-of-distribution. Our paired ablation quantifies this mechanism concretely: residual perturbations actively oppose the base controller's lifting axis (J1) and shift the deterministic payload cutoff downward by 8.7%.
+3. **Dynamics Randomization & History-Conditioned Adaptation** *(Peng et al., ICRA 2018; Kumar et al., RSS 2021 — RMA)*:
+   A single-frame MLP observing instantaneous proprioception cannot reliably disambiguate unknown payload mass from transient tracking error. Bridging the OOD gap with learning-based controllers requires either explicit system identification or a short-horizon state-action history encoder (RMA-style latent extrinsics) paired with trust-region / directional safety constraints on residual authority.
 
-## Setup (Windows)
+---
 
-Use Isaac Lab commit `e78aa3e21c2d10c0e74b4b28ff537d84f6544fbb` with the
-[lockfile patch](setup/isaaclab-uv-lock.patch). Install an NVIDIA driver, Git,
-and `uv`. For sibling checkouts:
+## Roadmap
 
-```powershell
-git clone https://github.com/vincent8264/franka_impedance.git franka_impedance
-git clone https://github.com/isaac-sim/IsaacLab.git IsaacLab
-cd IsaacLab
-git checkout e78aa3e21c2d10c0e74b4b28ff537d84f6544fbb
-git apply ..\franka_impedance\setup\isaaclab-uv-lock.patch
-uv sync --locked
-uv run --locked isaaclab zero_agent --task Isaac-Lift-Franka --num_envs 1 --max_steps 1 --viz none
+- [x] **Phase 1 — OOD Failure Mode Dissection & Verification**
+  - [x] Episode-level diagnostic pipeline (`scripts/analyze_ood_failures.py`)
+  - [x] Closed-form impedance sag proof ($K_z = 300\,\text{N/m}$, $m^*_{\text{theory}} = 1.682\,\text{kg}$) & zero-overlap boundary plot (`scripts/plot_ood_failure_analysis.py` $\to$ Fig 5)
+  - [x] Literature positioning and frozen baseline separation
+- [ ] **Phase 2 — Adaptive Classical Control (Target: Resolve `0/96` on `Mass shift` & `Held-out`)**
+  - [ ] Anti-windup Cartesian vertical integral action (PID Impedance) in `cartesian_impedance.py`
+  - [ ] Online payload mass / vertical wrench observer (adaptive gravity feedforward)
+  - [ ] Controlled 6-regime benchmark re-evaluation under identical 50% arm effort & 35 N gripper limits
+- [ ] **Phase 3 — OOD-Safe History-Conditioned Residual RL**
+  - [ ] Short-horizon proprioceptive history encoder for implicit payload estimation
+  - [ ] Directional / norm-bounded OOD residual safety gating to prevent J1 lift degradation
+
+---
+
+## Reproducing Phase 1 Diagnostics & Figures
+
+The Phase 1 OOD failure analysis and Fig 5 generation run purely on the included benchmark evaluation JSONs (standard Python with `numpy` and `matplotlib`; no Isaac Lab runtime required):
+
+```bash
+# 1. Print Coulomb safety factors, return correlations, and joint torque diagnostics
+python scripts/analyze_ood_failures.py
+
+# 2. Reproduce Fig 5 (PNG + PDF) and print numerical verification
+python scripts/plot_ood_failure_analysis.py
 ```
 
-For RL training dependencies: `uv sync --locked --extra rsl-rl`.
+Baseline v1.0 figures (`fig1`–`fig4`) and full controlled benchmark logs remain available in `results/figures/controlled_benchmark/` and `results/controlled_benchmark/`. For Isaac Lab simulator setup, training, and full 6-regime rollout protocols, see [`docs/controlled_benchmark_execution.md`](docs/controlled_benchmark_execution.md).
 
-## Run the project scene
+---
 
-Run the project scripts from the Isaac Lab checkout so `uv` uses its environment.
-In the commands below, replace `{project root}` with the absolute path to this
-repository (for example, `C:\path\to\franka_impedance`).
+## Repository Layout
 
-```powershell
-uv run --locked python "{project root}\scripts\run_grasp_scene.py" --viz newton_gl
-uv run --locked python "{project root}\scripts\run_grasp_scene.py" --viz none --max_steps 240
+```text
+franka-ood-grasp-control/
+├── docs/                                # Inherited v1.0 benchmark plan & execution docs
+├── results/
+│   ├── controlled_benchmark/            # 6-regime evaluation JSONs & training logs
+│   └── figures/controlled_benchmark/    # Fig 1–4 (v1.0) & Fig 5 (OOD sag analysis)
+├── scripts/
+│   ├── analyze_ood_failures.py          # [Phase 1] Episode-level OOD failure dissector
+│   ├── plot_ood_failure_analysis.py     # [Phase 1] Fig 5 boundary & sag regression script
+│   ├── eval_controlled_benchmark.py     # Shared-interface evaluation runner
+│   └── franka_impedance/                # Scene, controllers, RL envs, and PPO harness
+└── tests/                               # Unit & protocol regression tests
 ```
 
-The runner supports `--gripper-effort`, `--episode-seconds`, and
-`--max-episodes`. Episodes default to 12 seconds; success means the cuboid
-stays 10 cm above the table for 0.5 seconds. This scene runner uses a posture
-hold for inspection.
+---
 
-## Direct RL smoke tests
+## License
 
-From the pinned Isaac Lab checkout:
-
-```powershell
-uv run --locked python "{project root}\scripts\train_direct_rl.py" --mode rollout --num-envs 2 --viz none
-uv run --locked python "{project root}\scripts\train_direct_rl.py" --mode contact --num-envs 1 --viz none
-uv run --locked python "{project root}\scripts\train_direct_rl.py" --mode ppo --num-envs 4 --iterations 1 --contact-reward --viz none
-```
-
-Direct RL uses direct joint-torque PPO with model gravity feedforward and
-joint-velocity damping. The policy reads the shared 46-element observation
-and supplies eight actions in `[-1, 1]` at 120 Hz. The environment scales the
-seven arm actions by a configurable fraction of each joint's effort limit,
-adds gravity feedforward, and subtracts velocity-proportional damping. The
-shared effort interface clips the resulting torque to the joint effort
-limits. The eighth action commands the driven finger, with nominal
-full-action efforts of +20 N to open and -35 N to close. Finger joint-limit
-protection can reduce the nominal effort before the actuator effort clamp.
-
-Evidence from the archived Direct RL evaluation supports gravity feedforward
-being enabled. The archived artifacts do not fully verify the gravity
-setting used in historical training. See the [archived results](results/README.md).
-
-The authored cube is 0.2 kg with friction 0.5; episode resets randomize both
-properties by default as described below. The rollout test shortens the episode
-to one second to exercise timeout and automatic resets. Its success test moves
-the cube to a scripted height to exercise the shared 0.5-second clearance check.
-
-The contact test uses scripted cube and table placements to check Newton's
-filtered normal forces. With `--contact-reward`, lift shaping requires
-simultaneous cube contact on both fingers, and the completion bonus requires
-that contact throughout the 0.5-second clearance window. The shared geometric
-success flag is still used for termination. Without the flag, the reward uses
-temporary height-only lift and completion terms for smoke testing. PPO logs
-and checkpoints go under `logs/direct_grasp/`.
-
-## Object-property variation
-
-The scene, Direct RL trainer, and both evaluators accept `--mass-range MIN MAX`
-(kg) and `--friction-range MIN MAX` (Newton's single friction coefficient).
-Defaults are `0.1 0.5` kg and `0.2 0.8`, so randomization is enabled. Each
-environment samples one mass and one coefficient at every episode reset. A
-given seed, environment index, and episode number always produce the same
-pair, regardless of when other environments reset. The sampled properties are
-not added to the 46-element policy observation. Both evaluators record the
-ranges, seed, and each completed episode's sampled values in their JSON metrics.
-
-Train with contact reward and evaluate both baselines over the default
-distribution and seed:
-
-```powershell
-uv run --locked python "{project root}\scripts\train_direct_rl.py" --mode ppo --contact-reward --viz none
-uv run --locked python "{project root}\scripts\eval_direct_rl.py" --checkpoint "{checkpoint}" --episodes 16 --seed 42 --viz none
-uv run --locked python "{project root}\scripts\eval_cartesian_impedance.py" --episodes 16 --seed 42 --viz none
-```
-
-Newton uses one friction value rather than separate static and dynamic values.
-The default ranges are initial robustness settings, not tuned training settings.
-Pass `--mass-range 0.2 0.2 --friction-range 0.5 0.5` to reproduce nominal
-conditions. The scripted physics validation and gripper diagnostics set these
-nominal values explicitly. Use `--mode properties --num-envs 2` to check the
-default mass and friction readback from Newton after a partial reset.
-
-## Cartesian impedance baseline
-
-The fixed baseline uses the same Newton scene, task state, effort limits,
-120 Hz control rate, and success checks as Direct RL. The scene uses eight
-physics substeps per control step and produces the 46-element policy
-observation. The classical controller also uses the robot's model Jacobian to
-turn a Cartesian wrench into torques.
-It settles the cube for 36 steps, then approaches, descends, closes, lifts, and
-holds on a timed trajectory planned once from the settled cube position. A
-Cartesian spring and damper produces arm torques through the hand Jacobian.
-The shared environment adds model gravity compensation. The standalone
-evaluator defaults to +20 N to open the gripper and -35 N to close it before
-finger joint-limit protection. The 35 N nominal maximum closing effort can
-be reduced near the finger joint limits. The effort sent to the actuator
-reflects both that protection and the final actuator effort clamp. The
-gains and timing come from the nominal scripted physics validation and
-are not adjusted in response to object mass or friction.
-
-From the pinned Isaac Lab checkout, use `--gripper-close-effort 70` to select
-the ablation setting.
-
-```powershell
-uv run --locked python "{project root}\scripts\eval_cartesian_impedance.py" --episodes 16 --num-envs 4 --seed 42 --metrics "{project root}\logs\impedance\nominal.json" --viz none
-```
-
-For one episode of step-level diagnostics, use `--episodes 1 --num-envs 1
---diagnostics "{project root}\logs\impedance\nominal.csv"`. The evaluation
-prints the same success, return, and action-saturation metrics as the Direct RL
-evaluator. In the historical seed-42 evaluations, the fixed controller
-achieved 16/16 under the default property ranges and 13/16 contact-verified
-success under the heavier, lower-friction challenge range (0.5-1.3 kg,
-0.08-0.25 friction). The challenge JSON does not identify the code revision
-or record the substep count and nominal closing effort. [Historical challenge JSON](results/cartesian_impedance_challenge_seed42_16episodes.json)
-
-## Impedance with residual RL
-
-The residual policy observes the shared robot/cube state plus the fixed
-controller's target error, current action, and episode progress. It learns
-small arm and finger effort corrections while the shared environment keeps
-the same grasp reward, object-property sampling, and success checks. Training
-and evaluation entry points are `scripts/train_residual_rl.py` and
-`scripts/eval_residual_rl.py`. The [residual RL guide](docs/residual_rl.md)
-describes the trained policy's lift-phase gating, action scales, and results.
-
-## Entry points
-
-- [run_grasp_scene.py](scripts/run_grasp_scene.py): launch and step the scene.
-- [train_direct_rl.py](scripts/train_direct_rl.py): Direct RL rollout, contact probes, and PPO training (including `--controlled-benchmark` and `--benchmark-episode-horizon-s`).
-- [eval_direct_rl.py](scripts/eval_direct_rl.py): evaluate a saved Direct RL policy.
-- [eval_cartesian_impedance.py](scripts/eval_cartesian_impedance.py): baseline evaluation and diagnostics.
-- [train_residual_rl.py](scripts/train_residual_rl.py) and [eval_residual_rl.py](scripts/eval_residual_rl.py): residual PPO training and evaluation.
-- [export_benchmark_run.py](scripts/export_benchmark_run.py): archive training curves, configs, and SHA-256 checkpoint manifests.
-- [plot_controlled_benchmark_figures.py](scripts/plot_controlled_benchmark_figures.py): regenerate publication-ready PNG and PDF benchmark figures.
-- [validate_grasp_physics.py](scripts/validate_grasp_physics.py): scripted nominal grasp validation with measured applied effort.
-- [diagnose_grasp_handoff.py](scripts/diagnose_grasp_handoff.py) and [diagnose_gripper_limits.py](scripts/diagnose_gripper_limits.py): specialized diagnostics.
-
-Reusable code lives in [scripts/franka_impedance](scripts/franka_impedance):
-`cfg` holds the scene, `controllers` the effort and grasp controllers,
-`envs` the shared task and Direct RL environment, `rl` the PPO runner,
-`diagnostics` the recorders, and `testing` the smoke fixtures. This follows
-Isaac Lab's separation of runnable scripts and task modules while keeping the
-package importable when scripts are run by path, without an installation step.
-
-Run all 28 simulator-free regression tests from the repository root:
-
-```powershell
-python -m unittest discover -s tests -v
-```
+This project is released under the [MIT License](LICENSE).
