@@ -48,3 +48,7 @@ Thumbs.db
 Desktop.ini
 
 /phase2_review.zip
+
+# Ignore bulky per-seed evaluation logs while keeping summary.json
+results/controlled_benchmark/evaluations/*/*.json
+!results/controlled_benchmark/evaluations/*/summary.json

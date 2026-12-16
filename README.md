@@ -98,7 +98,7 @@ To illustrate the closed-loop transient mechanism behind the 6-regime benchmark 
 ![Single-Episode 2.10 kg Trajectory Comparison](results/figures/controlled_benchmark/fig8_phase3_trajectory_comparison.png)
 
 * **Eliminating Steady-State Gravity Sag (`Panel A`)**: Without online payload estimation, `v1.0 Classical Base` stalls at `0.083 m` (below the `0.10 m` clearance threshold) until the `11.99 s` timeout. Both `Phase 2` (`5.51 s` / `662` steps) and `Phase 3 Full` (`5.52 s` / `663` steps) lift smoothly past `0.10 m` and complete the `0.5 s` contact-verified hold.
-* **Online Observer Convergence (`Panel B`)**: Once the lift phase begins at `t = 4.05 s`, the first-order payload observer ($\tau_g = 0.45\,\text{s}$) converges to `10.95 N` (matching the `20.60 N` gravitational load of the `2.10 kg` payload) without disturbing pre-grasp compliance.
+* **Observer-Residual Load Sharing (`Panel B`)**: Once the lift phase begins at `t = 4.05 s`, the first-order payload observer ($\tau_g = 0.45\,\text{s}$) ramps up without disturbing pre-grasp compliance; `Phase 3 Full` settles at a lower observer estimate (`10.95 N` vs. `14.08 N` in Phase 2) because learned residual feedforward directly shares the `20.60 N` gravitational load.
 * **Bounded Actuation Effort (`Panel C`)**: Residual feedforward accelerates initial lift while keeping elbow (`J4`) peak torque (`34.97 Nm`) well below the `43.50 Nm` (`50%`) benchmark ceiling and lowering full-episode J4 RMS effort (`24.40 Nm` vs. `24.50 Nm` in Phase 2).
 
 ## Literature Context
