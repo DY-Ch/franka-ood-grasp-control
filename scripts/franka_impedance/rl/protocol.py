@@ -145,11 +145,26 @@ def build_jobs(
                             training_transitions=checkpoint["cumulative_transitions"]
                             if checkpoint
                             else None,
-                            residual_settings=dict(
-                                residual_arm_scale=residual["arm_scale"],
-                                residual_finger_effort_n=residual["finger_effort_n"],
-                                residual_cost=residual["active_residual_cost"],
-                            ),
+                            residual_settings={
+                                "residual_arm_scale": residual["arm_scale"],
+                                "residual_finger_effort_n": residual["finger_effort_n"],
+                                "residual_cost": residual["active_residual_cost"],
+                                **(
+                                    {
+                                        k: checkpoint["environment"][k]
+                                        for k in (
+                                            "base_controller",
+                                            "history_steps",
+                                            "history_stride",
+                                            "directional_safety_gate",
+                                            "max_downward_force_n",
+                                        )
+                                        if k in checkpoint["environment"]
+                                    }
+                                    if checkpoint and isinstance(checkpoint.get("environment"), dict)
+                                    else {}
+                                ),
+                            },
                         )
                     )
     return jobs

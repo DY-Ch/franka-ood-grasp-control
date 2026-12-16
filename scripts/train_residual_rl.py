@@ -128,6 +128,35 @@ def main():
     parser.add_argument("--residual-arm-scale", type=float, default=0.02)
     parser.add_argument("--residual-finger-effort", type=float, default=2.0)
     parser.add_argument("--residual-cost", type=float, default=0.002)
+    parser.add_argument(
+        "--base-controller",
+        choices=("classical", "integral_impedance", "adaptive_payload"),
+        default="classical",
+        help="Underlying impedance controller for the zero-residual policy.",
+    )
+    parser.add_argument(
+        "--history-steps",
+        type=int,
+        default=0,
+        help="Proprioceptive history buffer length in control steps (e.g. 16 for Phase 3).",
+    )
+    parser.add_argument(
+        "--history-stride",
+        type=int,
+        default=2,
+        help="Subsampling stride across the proprioceptive history buffer.",
+    )
+    parser.add_argument(
+        "--directional-safety-gate",
+        action="store_true",
+        help="Enable OOD-safe upward lift half-space projection and monotonic grip protection.",
+    )
+    parser.add_argument(
+        "--max-downward-force",
+        type=float,
+        default=2.0,
+        help="Maximum allowed downward vertical force perturbation (N) under the safety gate.",
+    )
     add_property_args(parser, mass_default=(0.5, 1.3), friction_default=(0.08, 0.25))
     add_launcher_args(parser)
     args = parser.parse_args()
@@ -147,6 +176,11 @@ def main():
             residual_arm_scale=args.residual_arm_scale,
             residual_finger_effort_n=args.residual_finger_effort,
             residual_cost=args.residual_cost,
+            base_controller=args.base_controller,
+            history_steps=args.history_steps,
+            history_stride=args.history_stride,
+            directional_safety_gate=args.directional_safety_gate,
+            max_downward_force_n=args.max_downward_force,
         )
     if not benchmark and (args.num_envs < 1 or args.iterations < 1 or args.save_interval < 1):
         parser.error(

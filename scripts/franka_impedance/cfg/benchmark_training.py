@@ -16,6 +16,11 @@ class BenchmarkTraining:
     multiplier: int
     resume: Path | None
     resume_updates: int | None = None
+    base_controller: str = "classical"
+    history_steps: int = 0
+    history_stride: int = 2
+    directional_safety_gate: bool = False
+    max_downward_force_n: float = 2.0
 
     @property
     def settings(self):
@@ -84,6 +89,18 @@ class BenchmarkTraining:
                 residual_finger_effort_n=residual["finger_effort_n"],
                 residual_cost=residual["active_residual_cost"],
             )
+            if (
+                self.base_controller != "classical"
+                or self.history_steps > 0
+                or self.directional_safety_gate
+            ):
+                kwargs.update(
+                    base_controller=self.base_controller,
+                    history_steps=self.history_steps,
+                    history_stride=self.history_stride,
+                    directional_safety_gate=self.directional_safety_gate,
+                    max_downward_force_n=self.max_downward_force_n,
+                )
         return kwargs
 
 
@@ -167,7 +184,18 @@ def select_training(parser, args, method):
             parser.error(
                 "A continuation into a larger budget requires the final checkpoint of the preceding budget."
             )
-    benchmark = BenchmarkTraining(manifest, method, multiplier, resume, completed)
+    benchmark = BenchmarkTraining(
+        manifest,
+        method,
+        multiplier,
+        resume,
+        completed,
+        base_controller=getattr(args, "base_controller", "classical"),
+        history_steps=getattr(args, "history_steps", 0),
+        history_stride=getattr(args, "history_stride", 2),
+        directional_safety_gate=getattr(args, "directional_safety_gate", False),
+        max_downward_force_n=getattr(args, "max_downward_force", 2.0),
+    )
     settings = benchmark.settings
     if (
         horizon_override is None
