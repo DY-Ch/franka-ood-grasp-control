@@ -70,6 +70,27 @@ To eliminate steady-state impedance sag ($\Delta z = m g / K_z$) without stiffen
 
 * **Key Takeaways**: Both adaptive controllers achieve **576/576 (100.0%)** across all six regimes while keeping peak elbow torque at `34.18-34.29 Nm` (21% headroom below the `43.50 Nm` 50% benchmark ceiling) and preserving compliant pre-grasp approach without overshoot on light or low-friction objects.
 
+## Phase 3 Results: History-Conditioned OOD-Safe Residual RL
+
+Building on the Phase 2 `adaptive_payload` gravity disturbance observer, **Phase 3** resolves OOD residual policy degradation (`78.1%` on `extreme`, `93.8%` on `friction_shift`, `0.0%` on `mass_shift`/`held_out` in v1.0) through three architectural upgrades:
+
+1. **Adaptive Gravity-Compensated Base (`base_controller="adaptive_payload"`)**: Decouples quasi-static payload gravity estimation ($\hat{F}_g$) from learned transient dynamics compensation.
+2. **Short-Horizon Proprioceptive History Buffer (`170-D` Observation)**: Appends an 8-frame strided ring buffer (`16` control steps @ `120 Hz`, stride `2`, `14` features/frame: body-frame target position error $\mathbf{e}_p^b$, end-effector linear velocity $\mathbf{v}_{ee}^b$, normalized baseline arm torques $\mathbf{u}_{\text{base}}^{\text{arm}}$, and normalized payload estimate $\hat{F}_g / 30$) for online inertial and friction identification.
+3. **Directional Effort Safety Gate**: Projects residual arm torques via the damped task-space Jacobian pseudoinverse onto an upward-safe half-space ($\Delta F_{z,\text{res}} \ge -2.0\,\text{N}$) and enforces monotonic grip reinforcement ($\Delta u_{\text{grip}} \le 0$) during `lift` and `hold` (`elapsed >= 486`).
+
+![Phase 3 6-Regime Ablation Comparison](results/figures/controlled_benchmark/fig7_phase3_ablation_comparison.png)
+
+| Benchmark Regime | `residual_on` (v1.0) | `adaptive_payload` (Phase 2) | P3 Ablation: `Base Only` | P3 Ablation: `+History` | **`Phase 3 Full` (`+History +Gate`)** | Mean Steps (`P2` -> `P3 Full`) | J4 RMS (`P2` -> `P3 Full`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`nominal`** (ID) | 96/96 (100.0%) | 96/96 (100.0%) | 96/96 (100.0%) | 96/96 (100.0%) | **96/96 (100.0%)** | `649.7` -> **`644.0`** | `22.58` -> `22.59 Nm` |
+| **`hard`** (ID) | 96/96 (100.0%) | 96/96 (100.0%) | 96/96 (100.0%) | 96/96 (100.0%) | **96/96 (100.0%)** | `656.2` -> **`647.1`** | `23.22` -> **`23.15 Nm`** |
+| **`extreme`** (High Mass) | 75/96 (78.1%) | 96/96 (100.0%) | 96/96 (100.0%) | 96/96 (100.0%) | **96/96 (100.0%)** | `659.8` -> **`649.4`** | `23.53` -> **`23.43 Nm`** |
+| **`friction_shift`** (OOD $\mu$) | 90/96 (93.8%) | 96/96 (100.0%) | 96/96 (100.0%) | 96/96 (100.0%) | **96/96 (100.0%)** | `658.6` -> **`648.6`** | `23.43` -> **`23.33 Nm`** |
+| **`mass_shift`** (OOD $m$) | 0/96 (0.0%) | 96/96 (100.0%) | 96/96 (100.0%) | 96/96 (100.0%) | **96/96 (100.0%)** | `669.8` -> **`659.3`** | `24.32` -> **`24.16 Nm`** |
+| **`held_out`** (OOD $m, \mu$) | 0/96 (0.0%) | 96/96 (100.0%) | 96/96 (100.0%) | 96/96 (100.0%) | **96/96 (100.0%)** | `669.8` -> **`659.3`** | `24.32` -> **`24.16 Nm`** |
+
+* **Ablation Takeaways**: Combining the adaptive observer with 16-step proprioceptive history and directional safety gating achieves **576/576 (100.0%)** contact-verified success across all six regimes, accelerates completion across every regime (`-5.7` to `-10.5` steps vs. Phase 2), lowers full-episode J4 RMS torque across all five loaded regimes (`23.15-24.16 Nm`), and keeps peak elbow torque at `35.52 Nm` (`18.3%` below the `43.50 Nm` 50% benchmark ceiling).
+
 ## Literature Context
 
 These empirical findings directly connect our benchmark to three established lines of robotics and robot-learning literature:
