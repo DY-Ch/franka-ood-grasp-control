@@ -50,6 +50,26 @@ Key takeaways:
 
 ---
 
+## Phase 2 Results: Adaptive Payload Compensation Across All 6 Regimes
+
+To eliminate steady-state impedance sag ($\Delta z = m g / K_z$) without stiffening contact approach or exceeding the shared **50% joint effort scale** (`43.50 Nm` J4 cap) and **35 N gripper closing effort**, two phase-gated vertical compensation laws (active only during `lift` and `hold`, `elapsed >= 486` steps at `120 Hz`) were evaluated on the identical 6-regime paired benchmark (`3 seeds x 32 envs = 96 episodes/regime`):
+
+1. **`IntegralImpedanceGrasp` (`integral_impedance`)**: Vertical PID integral action ($K_{i,z} = 450\,\text{N/(m}\cdot\text{s)}$) with anti-windup clamping ($F_{z,\text{comp}} \in [-9.0, 28.0]\,\text{N}$).
+2. **`AdaptivePayloadImpedanceGrasp` (`adaptive_payload`)**: First-order payload gravity disturbance observer ($\tau_g = 0.45\,\text{s}$, $\hat{F}_g \in [0, 28.0]\,\text{N}$) estimating online payload weight $\hat{m}g$ from quasi-static PD force balance.
+
+![Phase 2 6-Regime Benchmark Comparison](results/figures/controlled_benchmark/fig6_phase2_adaptation_comparison.png)
+
+| Benchmark Regime | Mass / Friction Range | `classical` (v1.0) | `residual_on` (v1.0) | `integral_impedance` (Phase 2) | `adaptive_payload` (Phase 2) | Peak J4 Torque (`int` / `adap`) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`nominal`** (ID) | `0.1-0.5 kg` / `0.20-0.80` | 96/96 (100.0%) | 96/96 (100.0%) | **96/96 (100.0%)** | **96/96 (100.0%)** | `29.77` / `29.77 Nm` |
+| **`hard`** (ID) | `0.5-1.3 kg` / `0.08-0.25` | 96/96 (100.0%) | 96/96 (100.0%) | **96/96 (100.0%)** | **96/96 (100.0%)** | `30.02` / `30.03 Nm` |
+| **`extreme`** (High Mass) | `0.8-1.6 kg` / `0.05-0.18` | 77/96 (80.2%) | 75/96 (78.1%) | **96/96 (100.0%)** | **96/96 (100.0%)** | `31.64` / `31.69 Nm` |
+| **`friction_shift`** (OOD $\mu$) | `0.7-1.5 kg` / `0.025-0.045` | 96/96 (100.0%) | 90/96 (93.8%) | **96/96 (100.0%)** | **96/96 (100.0%)** | `31.10` / `31.14 Nm` |
+| **`mass_shift`** (OOD $m$) | `1.7-2.1 kg` / `0.06-0.22` | 0/96 (0.0%) | 0/96 (0.0%) | **96/96 (100.0%)** | **96/96 (100.0%)** | `34.29` / `34.19 Nm` |
+| **`held_out`** (OOD $m, \mu$) | `1.7-2.1 kg` / `0.025-0.045` | 0/96 (0.0%) | 0/96 (0.0%) | **96/96 (100.0%)** | **96/96 (100.0%)** | `34.29` / `34.18 Nm` |
+
+* **Key Takeaways**: Both adaptive controllers achieve **576/576 (100.0%)** across all six regimes while keeping peak elbow torque at `34.18-34.29 Nm` (21% headroom below the `43.50 Nm` 50% benchmark ceiling) and preserving compliant pre-grasp approach without overshoot on light or low-friction objects.
+
 ## Literature Context
 
 These empirical findings directly connect our benchmark to three established lines of robotics and robot-learning literature:
