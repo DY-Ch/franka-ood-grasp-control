@@ -14,10 +14,10 @@ from franka_impedance.cfg.physics import PHYSICS_SUBSTEPS
 def evaluate(env, args):
     import torch
 
-    from franka_impedance.controllers.cartesian_impedance import CartesianImpedanceGrasp
+    from franka_impedance.controllers.cartesian_impedance import build_classical_controller
     from franka_impedance.envs.object_properties import EpisodePropertyRecord
 
-    controller = CartesianImpedanceGrasp(env)
+    controller = build_classical_controller(args.controller, env)
     env.reset()
     property_record = EpisodePropertyRecord(env)
     gif = None
@@ -75,7 +75,7 @@ def evaluate(env, args):
     if total != args.episodes:
         raise RuntimeError(f"Expected {args.episodes} completed episodes, got {total}.")
     metrics = {
-        "controller": "cartesian_impedance",
+        "controller": "cartesian_impedance" if args.controller == "classical" else args.controller,
         "controlled_benchmark": env.cfg.controlled_benchmark,
         "gripper_close_effort_n": env.cfg.gripper_close_effort_n,
         "seed": args.seed,
@@ -113,6 +113,12 @@ def main():
     parser.add_argument("--episode-seconds", type=float, default=12.0)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--controlled-benchmark", action="store_true", help="Use the shared benchmark actuation limits.")
+    parser.add_argument(
+        "--controller",
+        choices=("classical", "integral_impedance", "adaptive_payload"),
+        default="classical",
+        help="Classical or adaptive impedance variant to evaluate.",
+    )
     parser.add_argument(
         "--gripper-close-effort", type=float, choices=(35.0, 70.0), default=35.0,
         help="Nominal closing effort in N before finger-limit protection and actuator clipping.",

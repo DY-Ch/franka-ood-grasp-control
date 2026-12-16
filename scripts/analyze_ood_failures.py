@@ -1,4 +1,4 @@
-﻿"""Dissect Fig 4 OOD failure modes (mass_shift & held_out vs extreme/friction_shift)."""
+"""Dissect Fig 4 OOD failure modes (mass_shift & held_out vs extreme/friction_shift)."""
 
 from __future__ import annotations
 

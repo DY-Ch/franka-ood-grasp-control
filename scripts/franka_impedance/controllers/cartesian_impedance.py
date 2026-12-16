@@ -1,8 +1,11 @@
-"""Fixed Cartesian impedance grasp trajectory on the shared effort interface."""
+"""Cartesian impedance grasp controllers on the shared effort interface."""
 
 import torch
 
 from isaaclab.utils.math import compute_pose_error, quat_apply, quat_apply_inverse
+
+G_ACCEL = 9.81
+CLASSICAL_CONTROLLERS = ("classical", "integral_impedance", "adaptive_payload")
 
 
 class CartesianImpedanceGrasp:
@@ -21,6 +24,7 @@ class CartesianImpedanceGrasp:
         ("lift", 200),
         ("hold", 120),
     )
+    lift_start_step = settle_steps + 200 + 150 + 100  # step 486
 
     def __init__(self, env):
         self.env = env
@@ -37,6 +41,10 @@ class CartesianImpedanceGrasp:
         self.lifted = torch.zeros_like(self.start)
         self.target = torch.zeros_like(self.start)
         self.down = env.actions.new_tensor([0.0, 1.0, 0.0, 0.0]).expand(env.num_envs, -1)
+
+    @property
+    def dt(self) -> float:
+        return float(getattr(self.env, "step_dt", 1.0 / 120.0))
 
     def reset(self, env_ids=None):
         """Forget a completed episode before its next settle-and-plan phase."""
@@ -80,6 +88,11 @@ class CartesianImpedanceGrasp:
         fraction = fraction.square() * (3.0 - 2.0 * fraction)
         return torch.lerp(start, end, fraction[:, None])
 
+    def _compute_wrench(self, pos_error, rot_error, twist, elapsed):
+        wrench = torch.cat((300.0 * pos_error, 25.0 * rot_error), dim=-1)
+        wrench -= twist * pos_error.new_tensor([30.0, 30.0, 30.0, 5.0, 5.0, 5.0])
+        return wrench
+
     def act(self):
         """Return the eight normalized actions for the current episode steps."""
         elapsed = self.env.episodes.elapsed_steps
@@ -115,8 +128,7 @@ class CartesianImpedanceGrasp:
         jacobian = self.robot.body_link_jacobian_w.torch[:, self.hand_id - 1, :, :][:, :, self.arm_ids]
         joint_velocity = self.robot.joint_vel.torch[:, self.arm_ids]
         twist = (jacobian @ joint_velocity.unsqueeze(-1)).squeeze(-1)
-        wrench = torch.cat((300.0 * pos_error, 25.0 * rot_error), dim=-1)
-        wrench -= twist * action.new_tensor([30.0, 30.0, 30.0, 5.0, 5.0, 5.0])
+        wrench = self._compute_wrench(pos_error, rot_error, twist, elapsed)
         torque = (jacobian.transpose(-1, -2) @ wrench.unsqueeze(-1)).squeeze(-1) - 0.8 * joint_velocity
         scale = self.env.control.limits[:, :7] * self.env.cfg.arm_effort_scale
         action[:, :7] = torch.where(self.ready[:, None], torque / scale, 0.0)
@@ -124,3 +136,88 @@ class CartesianImpedanceGrasp:
         if not torch.isfinite(action).all():
             raise RuntimeError("Cartesian impedance produced a nonfinite action.")
         return action
+
+
+class IntegralImpedanceGrasp(CartesianImpedanceGrasp):
+    """Cartesian impedance with phase-gated anti-windup vertical integral action."""
+
+    def __init__(self, env, *, ki_z: float = 450.0, f_comp_min: float = -9.0, f_comp_max: float = 28.0):
+        super().__init__(env)
+        self.ki_z = float(ki_z)
+        self.f_comp_min = float(f_comp_min)
+        self.f_comp_max = float(f_comp_max)
+        self.integral_z = env.actions.new_zeros(env.num_envs)
+
+    @property
+    def compensation_force_n(self):
+        return self.ki_z * self.integral_z
+
+    def reset(self, env_ids=None):
+        if env_ids is None:
+            self.integral_z[:] = 0.0
+        else:
+            self.integral_z[env_ids] = 0.0
+        super().reset(env_ids)
+
+    def _plan(self, env_ids):
+        self.integral_z[env_ids] = 0.0
+        super()._plan(env_ids)
+
+    def _compute_wrench(self, pos_error, rot_error, twist, elapsed):
+        wrench = super()._compute_wrench(pos_error, rot_error, twist, elapsed)
+        lift_active = self.ready & (elapsed >= self.lift_start_step)
+        updated_i = (self.integral_z + pos_error[:, 2] * self.dt).clamp(
+            self.f_comp_min / self.ki_z,
+            self.f_comp_max / self.ki_z,
+        )
+        self.integral_z = torch.where(lift_active, updated_i, 0.0)
+        wrench[:, 2] = wrench[:, 2] + self.ki_z * self.integral_z
+        return wrench
+
+
+class AdaptivePayloadImpedanceGrasp(CartesianImpedanceGrasp):
+    """Cartesian impedance with an online payload gravity disturbance observer."""
+
+    def __init__(self, env, *, tau_g: float = 0.45, max_payload_force_n: float = 28.0):
+        super().__init__(env)
+        self.tau_g = float(tau_g)
+        self.max_payload_force_n = float(max_payload_force_n)
+        self.payload_force_n = env.actions.new_zeros(env.num_envs)
+
+    @property
+    def estimated_mass_kg(self):
+        return self.payload_force_n / G_ACCEL
+
+    def reset(self, env_ids=None):
+        if env_ids is None:
+            self.payload_force_n[:] = 0.0
+        else:
+            self.payload_force_n[env_ids] = 0.0
+        super().reset(env_ids)
+
+    def _plan(self, env_ids):
+        self.payload_force_n[env_ids] = 0.0
+        super()._plan(env_ids)
+
+    def _compute_wrench(self, pos_error, rot_error, twist, elapsed):
+        wrench = super()._compute_wrench(pos_error, rot_error, twist, elapsed)
+        lift_active = self.ready & (elapsed >= self.lift_start_step)
+        dt = self.dt
+        alpha = dt / (self.tau_g + dt)
+        # Quasi-static vertical balance: F_PD + F_g_hat ~= m_payload * g
+        raw_fg = (wrench[:, 2] + self.payload_force_n).clamp(0.0, self.max_payload_force_n)
+        filtered_fg = (1.0 - alpha) * self.payload_force_n + alpha * raw_fg
+        self.payload_force_n = torch.where(lift_active, filtered_fg, 0.0)
+        wrench[:, 2] = wrench[:, 2] + self.payload_force_n
+        return wrench
+
+
+def build_classical_controller(name: str, env):
+    """Instantiate a baseline or adaptive classical impedance controller."""
+    if name == "classical":
+        return CartesianImpedanceGrasp(env)
+    if name == "integral_impedance":
+        return IntegralImpedanceGrasp(env)
+    if name == "adaptive_payload":
+        return AdaptivePayloadImpedanceGrasp(env)
+    raise ValueError(f"Unknown classical controller: {name!r}")

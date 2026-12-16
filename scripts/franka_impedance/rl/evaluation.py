@@ -92,12 +92,19 @@ class EvaluationCapture:
 
 def evaluate(env, *, controller, episodes, seed, checkpoint=None):
     """Return paired per-episode outcomes, provenance and physical command statistics."""
-    from franka_impedance.controllers.cartesian_impedance import CartesianImpedanceGrasp
+    from franka_impedance.controllers.cartesian_impedance import (
+        CLASSICAL_CONTROLLERS,
+        build_classical_controller,
+    )
     from franka_impedance.rl.ppo import load_actor
     from tensordict import TensorDict
 
     actor = load_actor(env, checkpoint, seed) if checkpoint else None
-    classical = CartesianImpedanceGrasp(env) if controller == "classical" else None
+    classical = (
+        build_classical_controller(controller, env)
+        if controller in CLASSICAL_CONTROLLERS
+        else None
+    )
     # Wrapper construction may reset. Always start the measured rollout at draw 0.
     env.episodes.episode_number.zero_()
     obs = env.reset(seed=seed)[0]

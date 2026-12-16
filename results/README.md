@@ -1,4 +1,4 @@
-﻿# ECE 276C Final Project — Integrated Results
+# ECE 276C Final Project — Integrated Results
 
 The final evaluations compare Classical Cartesian Impedance, Direct RL, and
 Residual RL at 120 Hz with eight Newton physics substeps and seed 123. The

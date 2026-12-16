@@ -111,7 +111,11 @@ def build_jobs(
         for seed in seeds or settings["seeds"]:
             for controller in controllers:
                 method = (
-                    "residual_rl" if controller.startswith("residual") else controller
+                    "residual_rl"
+                    if controller.startswith("residual")
+                    else "classical"
+                    if controller in ("classical", "integral_impedance", "adaptive_payload")
+                    else controller
                 )
                 sources = (
                     checkpoints.get(method, []) if method != "classical" else [None]

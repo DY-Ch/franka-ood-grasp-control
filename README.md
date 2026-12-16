@@ -1,4 +1,4 @@
-﻿# Franka OOD Grasp Control
+# Franka OOD Grasp Control
 
 **First-principles OOD failure analysis, adaptive payload compensation, and residual RL control for Franka Panda grasping in Isaac Lab.**
 

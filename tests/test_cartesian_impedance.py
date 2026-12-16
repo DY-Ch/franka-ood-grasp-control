@@ -1,4 +1,4 @@
-"""Check the baseline schedule and independent episode resets without Isaac Lab."""
+"""Check baseline and adaptive impedance controllers without Isaac Lab."""
 
 import importlib.util
 import sys
@@ -99,6 +99,57 @@ class CartesianImpedanceTests(unittest.TestCase):
         action = controller.act()
         self.assertTrue(torch.equal(action[0], torch.zeros(8)))
         self.assertEqual(action[1, 7].item(), -1.0)
+
+    def test_integral_impedance_phase_gating_anti_windup_and_reset(self):
+        mod = load_control_module("cartesian_impedance.py")
+        env = fake_environment()
+        base = mod.CartesianImpedanceGrasp(env)
+        integ = mod.build_classical_controller("integral_impedance", env)
+
+        # Plan at step 36, place hand below target (sag), and verify zero compensation before lift
+        env.episodes.elapsed_steps[:] = 36
+        base.act()
+        integ.act()
+        env.robot.data.body_link_pose_w.torch[:, 1, 2] = 0.38
+        env.episodes.elapsed_steps[:] = 485
+        self.assertTrue(torch.allclose(integ.act(), base.act()))
+        self.assertEqual(integ.integral_z.abs().sum().item(), 0.0)
+
+        # Simulate sustained sag during hold (step 700) and verify anti-windup clamp
+        env.episodes.elapsed_steps[:] = 700
+        for _ in range(400):
+            act_int = integ.act()
+        act_base = base.act()
+        self.assertGreater(act_int[0, 2].item(), act_base[0, 2].item())
+        self.assertAlmostEqual(integ.compensation_force_n[0].item(), integ.f_comp_max, places=5)
+
+        # Per-environment reset clears only environment 0
+        integ.reset(torch.tensor([True, False]))
+        self.assertEqual(integ.integral_z[0].item(), 0.0)
+        self.assertGreater(integ.integral_z[1].item(), 0.0)
+
+    def test_adaptive_payload_observer_convergence_and_reset(self):
+        mod = load_control_module("cartesian_impedance.py")
+        env = fake_environment()
+        adap = mod.build_classical_controller("adaptive_payload", env)
+
+        env.episodes.elapsed_steps[:] = 36
+        adap.act()
+        env.episodes.elapsed_steps[:] = 700
+        lifted_z = adap.lifted[:, 2].clone()
+        payload_weight_n = 2.10 * mod.G_ACCEL
+
+        # Closed-loop quasi-static spring equilibrium: sag shrinks as F_g_hat lifts the load
+        for _ in range(450):
+            residual_sag = (payload_weight_n - adap.payload_force_n).clamp(min=0.0) / 300.0
+            env.robot.data.body_link_pose_w.torch[:, 1, 2] = lifted_z - residual_sag
+            adap.act()
+
+        self.assertAlmostEqual(adap.estimated_mass_kg[0].item(), 2.10, delta=0.02)
+
+        adap.reset(torch.tensor([False, True]))
+        self.assertGreater(adap.estimated_mass_kg[0].item(), 2.0)
+        self.assertEqual(adap.estimated_mass_kg[1].item(), 0.0)
 
     def test_scripted_gripper_commands_match_current_mapping(self):
         scripted_actions = load_control_module("scripted_grasp.py").scripted_actions

@@ -24,7 +24,7 @@ def main():
     parser.add_argument(
         "--controllers",
         nargs="+",
-        choices=["classical", "direct_rl", "residual_on", "residual_off"],
+        choices=["classical", "integral_impedance", "adaptive_payload", "direct_rl", "residual_on", "residual_off"],
         default=["classical", "direct_rl", "residual_on", "residual_off"],
     )
     parser.add_argument("--conditions", nargs="+")

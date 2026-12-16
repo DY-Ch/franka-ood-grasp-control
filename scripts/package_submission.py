@@ -1,4 +1,4 @@
-﻿"""Assemble a clean, path-sanitized ECE276C_Final_Submission/ tree and .zip archive."""
+"""Assemble a clean, path-sanitized ECE276C_Final_Submission/ tree and .zip archive."""
 
 from __future__ import annotations
 

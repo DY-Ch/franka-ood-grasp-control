@@ -1,4 +1,4 @@
-﻿"""Generate Fig 5: OOD failure boundary and linear impedance sag analysis."""
+"""Generate Fig 5: OOD failure boundary and linear impedance sag analysis."""
 
 from __future__ import annotations
 
